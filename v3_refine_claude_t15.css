@@ -741,3 +741,16 @@ main>.page-head+.section:not(.demo-fit):not(.room-demo):not(.team){padding-top:2
    before its translate and so pulled the whole pointer towards the stage's corner and back. Press by size instead. */
 .try-pointer.tap{animation:try-tap15 .32s ease-out}
 @keyframes try-tap15{50%{width:30px;height:30px;margin:-15px 0 0 -15px}}
+
+/* Nils, 28 Nov: the team again in two columns: "Six of us. One dream." left, the circle with our faces (larger) right. */
+@media(min-width:900px){
+ body[data-page="home"] .team .team-card{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"text circle" "text faces";
+  column-gap:clamp(40px,6vw,96px);row-gap:0;align-items:center;text-align:left!important}
+ body[data-page="home"] .team .team-card>div:not(.team-circle){grid-area:text;align-items:flex-start!important;align-self:center}
+ body[data-page="home"] .team .team-card p:not(.eyebrow){margin-inline:0!important;max-width:520px}
+ body[data-page="home"] .team .team-actions{justify-content:flex-start!important}
+ body[data-page="home"] .team .team-circle{grid-area:circle;align-self:end;width:clamp(220px,22vw,300px)!important;height:clamp(220px,22vw,300px)!important;margin:0 auto 6px!important}
+ body[data-page="home"] .team .team-names{grid-area:faces;align-self:start;justify-content:center;margin-top:18px!important;gap:12px!important}
+ body[data-page="home"] .team .team-names .team-face{width:72px!important;height:72px!important}
+}
+@media(max-width:899px){body[data-page="home"] .team .team-names{gap:8px!important}body[data-page="home"] .team .team-names .team-face{width:min(48px,12vw)!important;height:min(48px,12vw)!important}}
