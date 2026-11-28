@@ -8,8 +8,9 @@
  const wrap = document.createElement('div'); wrap.className = className; wrap.setAttribute('aria-hidden', 'true');
  const cv = document.createElement('canvas'); wrap.appendChild(cv); host.prepend(wrap);
  const colors = ['#FF7EB9', '#FF9E5E', '#FFC94D', '#5FD3A8', '#5AA8F5', '#A982F0'];
- const N = 30; let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
- const dots = Array.from({length: N}, (_, i) => ({a0: rnd() * Math.PI * 2, r0: 1.6 + rnd() * .9, delay: rnd() * .55, c: colors[i % colors.length], s: .8 + rnd() * .4}));
+ // Nils, 28 Nov: the new logo: twelve equal dots in its colour order (pink at the top, clockwise), orb .62 of the ring radius
+ const LOGO = !faces, N = LOGO ? 12 : 30; let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+ const dots = Array.from({length: N}, (_, i) => ({a0: rnd() * Math.PI * 2, r0: 1.6 + rnd() * .9, delay: rnd() * .55, c: colors[i % colors.length], s: LOGO ? 1 : .8 + rnd() * .4}));
  const ease = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
  const back = t => { t = Math.min(1, Math.max(0, t)); const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };   // a little overshoot
  // Take 15 (Nils, 27 Nov: "the circle turns, and at the top one dot at a time grows into one of us"): every fifth dot is one
@@ -33,7 +34,7 @@
    spin = -turns * Math.PI * 2 / faces.length - Math.PI / 2 - (-Math.PI / 2 - LAND * .25) - (.5 / N) * Math.PI * 2;
   }
   // Liva's orb in the middle, breathing a little once the circle has formed.
-  const pulse = 1 + .06 * Math.sin(t * 2.4) * ease(t - 1.2), ro = R * .42 * pulse;
+  const pulse = 1 + .04 * Math.sin(t * 2.4) * ease(t - 1.2), ro = R * (LOGO ? .62 : .42) * pulse;
   const blobs = [[-.45, -.4, '255,126,185'], [.5, -.35, '255,201,77'], [.55, .45, '95,211,168'], [-.1, .6, '90,168,245'], [-.55, .2, '169,130,240']];
   x.save(); x.beginPath(); x.arc(cx, cy, ro, 0, Math.PI * 2); x.clip(); x.fillStyle = '#EFE9F8'; x.fillRect(cx - ro, cy - ro, 2 * ro, 2 * ro);
   blobs.forEach(([dx, dy, c], i) => {
@@ -46,9 +47,9 @@
   const open = noYou ? 0 : ease((t - 1.0) / .6), youA = -Math.PI / 2 - LAND * .25;
   dots.forEach((d, i) => {
    const k = ease((t - d.delay) / 1.1);
-   const a1 = youA + ((i + .5) / N + ((i + 1) / (N + 1) - (i + .5) / N) * open) * Math.PI * 2 + spin;
+   const b = LOGO ? i : i + .5, a1 = youA + (b / N + ((i + 1) / (N + 1) - b / N) * open) * Math.PI * 2 + spin;
    const a = d.a0 + (a1 - d.a0) * k, r = R * (d.r0 + (1 - d.r0) * k);
-   let size = R * .075 * d.s;
+   let size = LOGO ? R * .16 : R * .075 * d.s;
    if (faces) {   // the face at the top grows; the dots beside it make room
     const j = Math.round(i / STEP) % faces.length, off = Math.min(Math.abs(i - j * STEP), N - Math.abs(i - j * STEP)), fd = dots[j * STEP];
     if (off === 0) {
@@ -62,7 +63,7 @@
    }
    // Nils, 27 Nov: the dots flew in out of a visible square (the canvas edge); they now fade in towards the edge instead.
    const px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r, edge = Math.min(1, Math.max(0, (Math.min(px, w - px, py, h - py) - size) / (R * .45)));
-   x.globalAlpha = Math.min(1, (t - d.delay) * 4) * edge; x.fillStyle = d.c;
+   x.globalAlpha = Math.min(1, (t - d.delay) * 4) * (edge + (1 - edge) * k); x.fillStyle = d.c;   // the edge fade only while flying in (28 Nov: landed dots looked pale)
    x.beginPath(); x.arc(px, py, size, 0, Math.PI * 2); x.fill();
   });
   // The portrait at the top: it grows out of its dot, upright, with a soft shadow.
@@ -78,8 +79,8 @@
   if (t > 1.15 && !noYou) {
    const ky = ease((t - 1.15) / (LAND - 1.15)), a = youA + spin, r = R * (1 + (1 - ky) * 1.4);
    const px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r, edge = Math.min(1, Math.max(0, (Math.min(px, w - px, py, h - py) - R * .1) / (R * .45)));
-   x.globalAlpha = Math.min(1, (t - 1.15) * 4) * edge; x.fillStyle = '#fff'; x.strokeStyle = '#1F2226'; x.lineWidth = 2;
-   x.beginPath(); x.arc(px, py, R * .1, 0, Math.PI * 2); x.fill(); x.stroke();
+   x.globalAlpha = Math.min(1, (t - 1.15) * 4) * (edge + (1 - edge) * ky); x.fillStyle = '#fff'; x.strokeStyle = '#1F2226'; x.lineWidth = 2;
+   x.beginPath(); x.arc(px, py, LOGO ? R * .15 : R * .1, 0, Math.PI * 2); x.fill(); x.stroke();
   }
   x.globalAlpha = 1;
  }

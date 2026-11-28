@@ -199,7 +199,7 @@ if (host) {
   }
   // Layout of the prototype's LIVA Pad (public/pad in ~/code/man-5230-liva-prototype), drawn at about
   // 1.4x its type sizes so it stays readable on the small 3D screen.
-  const logo = new Image(); logo.src = 'assets/v3_logo_claude_t2.png';
+  const logo = new Image(); logo.src = 'assets/v3_logo-ring_claude_t1.svg';
   const iconPaths = {
    groceries: ['M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z', 'M9 8V6a3 3 0 0 1 6 0v2'],
    appointment: ['M6.5 5h11a3 3 0 0 1 3 3v9.5a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z', 'M3.5 10h17M8 3v4M16 3v4'],
@@ -229,7 +229,7 @@ if (host) {
    } else {
     sc.fillStyle = '#F5F5F4'; sc.fillRect(0, 0, W, H);
     // Top: logo left, time and date right.
-    if (logo.complete && logo.naturalWidth) sc.drawImage(logo, 48, 30, 64 * logo.naturalWidth / logo.naturalHeight, 64);
+    if (logo.complete && logo.naturalWidth) sc.drawImage(logo, 48, 34, 56 * logo.naturalWidth / logo.naturalHeight, 56);
     sc.textAlign = 'right'; sc.fillStyle = '#5E626B'; sc.font = `400 30px ${F}`; sc.fillText('Monday, 2 November', W - 48, 82);
     const dw = sc.measureText('Monday, 2 November').width;
     sc.fillStyle = '#1F2226'; sc.font = `600 62px ${D}`; sc.fillText('10:24', W - 48 - dw - 22, 84); sc.textAlign = 'left';
