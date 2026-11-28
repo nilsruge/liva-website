@@ -755,12 +755,18 @@ main>.page-head+.section:not(.demo-fit):not(.room-demo):not(.team){padding-top:2
 }
 @media(max-width:899px){body[data-page="home"] .team .team-names{gap:8px!important}body[data-page="home"] .team .team-names .team-face{width:min(48px,12vw)!important;height:min(48px,12vw)!important}}
 
-/* Nils, 28 Nov: our faces as an arc under the circle, following its curve, not a straight line. */
-body[data-page="home"] .team .team-names li{transition:none}
+/* Nils, 28 Nov: our faces as an arc under the circle, exactly on its curve: each face sits on a circle with the ring's
+   centre (ring radius .36 × its size, as drawn by v3_circle-join_claude_t15.js) plus a gap, spread evenly around the bottom. */
 @media(min-width:900px){
- body[data-page="home"] .team .team-names{margin-top:0!important;gap:10px!important}
- body[data-page="home"] .team .team-names li:nth-child(1),body[data-page="home"] .team .team-names li:nth-child(6){transform:translateY(-58px)}
- body[data-page="home"] .team .team-names li:nth-child(2),body[data-page="home"] .team .team-names li:nth-child(5){transform:translateY(-14px)}
- body[data-page="home"] .team .team-names li:nth-child(3),body[data-page="home"] .team .team-names li:nth-child(4){transform:translateY(6px)}
+ body[data-page="home"] .team .team-card{--S:clamp(220px,22vw,300px);--F:72px;--rf:calc(var(--S) * .36 + var(--F) / 2 + 34px)}
+ body[data-page="home"] .team .team-circle{width:var(--S)!important;height:var(--S)!important;margin:0 auto!important}
+ body[data-page="home"] .team .team-names{position:relative;display:block!important;width:100%;margin:0!important;height:calc(var(--rf) - var(--S) / 2 + var(--F) / 2 + 8px)}
+ body[data-page="home"] .team .team-names li{position:absolute;left:calc(50% + var(--rf) * cos(var(--a)) - var(--F) / 2);top:calc(var(--rf) * sin(var(--a)) - var(--S) / 2 - var(--F) / 2);margin:0!important;transform:none!important}
+ body[data-page="home"] .team .team-names li:nth-child(1){--a:162deg}
+ body[data-page="home"] .team .team-names li:nth-child(2){--a:133.2deg}
+ body[data-page="home"] .team .team-names li:nth-child(3){--a:104.4deg}
+ body[data-page="home"] .team .team-names li:nth-child(4){--a:75.6deg}
+ body[data-page="home"] .team .team-names li:nth-child(5){--a:46.8deg}
+ body[data-page="home"] .team .team-names li:nth-child(6){--a:18deg}
+ body[data-page="home"] .team .team-names .team-face{width:var(--F)!important;height:var(--F)!important}
 }
-
