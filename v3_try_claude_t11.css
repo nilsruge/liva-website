@@ -1,0 +1,103 @@
+/* Take 11 (Claude for Nils): "Try Liva" in "How it works": Liva Home in 3D with pressable keys,
+   prepared wishes, hints and the pointer of the recording tour (?tour). Brand rules as in take 9. */
+.sc-stage{position:relative;align-items:center}
+.sc-home{padding-right:0!important}
+.try-stage{position:relative;width:min(680px,92vw);aspect-ratio:4/3}
+.try-canvas{position:absolute;inset:0}
+.try-canvas canvas{width:100%!important;height:100%!important;display:block;cursor:grab}
+.try-canvas canvas:active{cursor:grabbing}
+.try-stage:not(.ready) .try-hot{display:none}
+.try-stage.no-3d{aspect-ratio:auto;min-height:120px}
+
+/* Invisible, generous hit areas over the 3D keys; a ring shows on keyboard focus. */
+.try-hot{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px;border:0;border-radius:50%;background:transparent;cursor:pointer;padding:0}
+.try-hot:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.try-sos{width:40px;height:40px;margin:-20px 0 0 -20px}
+
+/* Hint bubble above the next thing to press. */
+.try-hint{position:absolute;z-index:8;left:0;top:0;transform:translate(-50%,calc(-100% - 22px));white-space:nowrap;
+ background:var(--graphite);color:#fff;font:600 14px/1 var(--body);letter-spacing:0;padding:10px 14px;border-radius:980px;pointer-events:none;
+ box-shadow:0 10px 24px rgba(22,24,31,.22);animation:try-bob 1.8s ease-in-out infinite}
+.try-hint::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:var(--graphite);transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.try-hint[hidden]{display:none}
+.try-hint.below{transform:translate(-50%,16px);animation-name:try-bob-below}
+.try-hint.below::after{bottom:auto;top:-6px}
+@keyframes try-bob-below{50%{transform:translate(-50%,22px)}}
+@keyframes try-bob{50%{transform:translate(-50%,calc(-100% - 28px))}}
+
+/* Prepared wishes, shown while Liva listens. */
+.try-wishes{display:flex;flex-direction:column;align-items:center;gap:10px;margin:6px 0 18px;animation:try-in .35s ease-out}
+.try-wishes[hidden]{display:flex;visibility:hidden} /* keeps its space, so nothing jumps when Liva listens */
+.try-wishes p{margin:0 0 2px;font-size:15px;color:var(--muted)}
+.try-wishes button{font:500 17px/1.3 var(--body);color:var(--ink);background:var(--white);box-shadow:0 1px 2px rgba(22,24,31,.06),0 6px 18px rgba(22,24,31,.06);border:0;border-radius:980px;padding:12px 20px;cursor:pointer;transition:background .2s,transform .2s}
+.try-wishes button:hover{background:var(--mist)}
+.try-wishes button:active{transform:scale(.97)}
+.try-wishes button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@keyframes try-in{from{opacity:0;transform:translateY(6px)}}
+
+/* The phone parts that can be tapped. */
+.sc-wish,.sc-take{cursor:pointer}
+.sc-stage[data-step="1"] .sc-wish{box-shadow:inset 0 0 0 2px rgba(31,34,38,.18);border-radius:10px}
+.sc-stage[data-step="2"] .sc-take{animation:try-pulse 1.4s ease-in-out infinite}
+@keyframes try-pulse{50%{box-shadow:0 0 0 6px rgba(22,24,31,.12)}}
+/* SOS: only the banner, never the wish list. */
+.sc-stage.sos .sc-banner{transform:none;opacity:1}
+.sc-stage.nb .sc-banner{transform:translateY(-130%);opacity:0}
+.sc-stage.sos .sc-banner b{color:#d92d20}
+
+/* Steps show progress; they are no longer buttons to jump. */
+.sc-steps button{pointer-events:none;cursor:default}
+.try-again{display:flex;margin:28px auto 0}
+.try-again[hidden]{display:none}
+
+/* Recording tour pointer: a soft finger-sized dot that glides and taps. */
+.try-pointer{position:absolute;z-index:9;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;
+ background:rgba(22,24,31,.28);box-shadow:0 0 0 2px rgba(255,255,255,.85),0 6px 16px rgba(22,24,31,.25);pointer-events:none;
+ transition:transform .9s cubic-bezier(.45,0,.2,1),opacity .4s}
+.try-pointer[hidden]{display:none}
+.try-pointer.tap{animation:try-tap .32s ease-out}
+.try-pointer.tap::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(22,24,31,.35);animation:try-ripple .5s ease-out forwards}
+@keyframes try-tap{50%{scale:.8}}
+@keyframes try-ripple{to{inset:-22px;opacity:0}}
+
+@media(max-width:760px){
+ .try-stage{width:100%}
+ .try-wishes button{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.try-hint{animation:none}.try-pointer{transition:none}}
+
+/* Liva Connect on the phone, after the prototype's Connect app (public/connect): Paper background,
+   white rounded cards, line icons on tinted tiles, an avatar with Liva's ring. Call button in Graphite
+   as decided for the website in take 9. */
+.sc-phone-screen{background:#F5F5F4}
+.cx{padding:40px 12px 16px;font-size:12px;color:var(--ink)}
+.cx-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cx-brand{display:flex;align-items:flex-end;gap:4px}
+.cx-brand img{width:34px;height:auto}
+.cx-brand em{font-style:normal;font-weight:600;font-size:10px;color:var(--ink);letter-spacing:-.01em;margin-bottom:1px}
+.cx-avatar{position:relative;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#E9F7F1;font-weight:700;font-size:11px;color:var(--ink)}
+.cx-avatar::before{content:"";position:absolute;inset:-2px;border-radius:50%;z-index:-1;background:conic-gradient(#FF7EB9,#FFC94D,#5FD3A8,#5AA8F5,#A982F0,#FF7EB9)}
+.cx-nav{isolation:isolate}
+.cx .sc-hi{margin:0;font-size:11px;color:var(--muted)}
+.cx .sc-title{margin:0;font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.035em;line-height:1.05}
+.cx-circle{margin:3px 0 10px;font-size:10px;color:#8C9098}
+.cx-call{display:inline-flex;align-items:center;gap:6px;background:var(--graphite);color:#fff;border-radius:999px;padding:7px 13px;font-weight:600;font-size:11px}
+.cx-group{display:flex;align-items:center;gap:5px;margin:14px 2px 5px;font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cx-group .sc-count{display:inline-grid;place-items:center;min-width:14px;height:14px;padding:0 4px;border-radius:7px;background:var(--ink);color:#fff;font-size:8px;letter-spacing:0;opacity:0;transition:opacity .3s}
+.cx-list{background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(22,24,31,.06),0 6px 16px rgba(22,24,31,.05);overflow:hidden}
+.cx-card{display:grid;grid-template-columns:30px 1fr auto;gap:9px;align-items:center;padding:9px 10px}
+.cx-card b{display:block;font-size:12px;font-weight:600;line-height:1.2}
+.cx-card small{display:block;margin-top:2px;font-size:10px;color:var(--muted)}
+.cx-done b{color:var(--muted);font-weight:500}
+.cx-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;color:var(--ink)}
+.cx-chev{color:#B4B7BD;display:grid}
+.cx-empty{padding:14px 10px;text-align:center;color:var(--muted);font-size:11px}
+.cx .sc-wish{display:none}
+.cx .sc-mine-head,.cx .sc-mine{display:none}
+.cx-note{margin:14px 6px 0;text-align:center;font-size:9px;line-height:1.35;color:#8C9098}
+.sc-stage[data-step="1"] .cx .sc-wish,.sc-stage[data-step="2"] .cx .sc-wish{display:grid}
+.sc-stage[data-step="1"] .cx .sc-empty,.sc-stage[data-step="2"] .cx .sc-empty{display:none}
+.sc-stage[data-step="1"] .cx .sc-count,.sc-stage[data-step="2"] .cx .sc-count{opacity:1}
+.sc-stage[data-step="3"] .cx .sc-mine-head{display:flex}
+.sc-stage[data-step="3"] .cx .sc-mine{display:block}
+.sc-stage[data-step="1"] .cx .sc-wish{box-shadow:none;border-radius:0;background:#F3EEFA}

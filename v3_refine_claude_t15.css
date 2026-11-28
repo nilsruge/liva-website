@@ -1,0 +1,743 @@
+/* Take 15 test (Claude for Nils, 27 Nov 2026): a calmer, more premium base over take 14.
+   1 Typography: three sizes only (display, title, text), Bricolage Bold instead of ExtraBold, bigger text,
+     no caps labels above headlines.  2 Fewer boxes: content stands on the surface, thin rules instead of
+     grey cards, one generous rhythm.  3 Photos carry: warm off-white instead of cool grey, photos without
+     heavy veils, text over the calm part of the image. */
+:root{--paper:#f6f4f0;--mist:#ebe8e2;--line:#e6e2db;--muted:#6e6a63;--ink:#1d1c1a;--graphite:#1d1c1a;
+ --t-display:clamp(52px,6vw,92px);--t-title:clamp(38px,4vw,58px);--t-text:19px}
+
+/* 1 Typography */
+h1,h2,.problem-facts strong,.reward-price,.rung-amount{font-weight:700!important;letter-spacing:-.03em}
+h1,.page-head h1{font-size:var(--t-display)!important;line-height:1.02}
+h2,.experience-panel h2,.experience-panel h1{font-size:var(--t-title)!important;line-height:1.06}
+h3{font-family:var(--body);font-weight:600;letter-spacing:-.015em}
+body,p,li,.section-heading>p,.promise-heading>p,.page-head>p:last-child,.team-card p:not(.eyebrow),.posts-grid p{font-size:var(--t-text)}
+.section-heading>p,.page-head>p:last-child,.promise-heading>p{color:var(--muted);line-height:1.5;max-width:600px}
+.problem-facts strong{font-size:var(--t-title)!important}
+main .eyebrow,main .section-heading .eyebrow,main .at-home>.eyebrow,main .circle-section .wrap>.eyebrow,main .promise-section .wrap>.eyebrow,main .faq>.eyebrow,main .community-grid>div>.eyebrow,main .page-head .eyebrow,.bring .eyebrow{display:none!important}
+main .experience-panel .eyebrow,main .reward .eyebrow,main .campaign-panel .eyebrow{display:block!important}
+.eyebrow,.tiny-label,.panel-meta,.reward-label,.promise-number,.step-label{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:500!important}
+.fine{font-size:15px}
+
+/* 2 Fewer boxes, one rhythm */
+main>.section:not(.demo-fit),main>.promise-section{padding-block:clamp(88px,10vw,150px)!important}
+.section-heading{margin-bottom:clamp(40px,5vw,72px)}
+.page-head{padding-block:clamp(72px,9vw,128px) clamp(16px,2vw,24px)}
+.problem-facts{gap:clamp(24px,4vw,64px)}
+.problem-facts>div{background:none;border-radius:0;padding:28px 0 0;border-top:1px solid var(--ink)}
+.problem-facts p{color:var(--muted)}
+.team-card{background:none;border-radius:0;padding:0}
+.posts-grid{gap:clamp(24px,4vw,56px)}
+.posts-grid article{background:none;border-radius:0;padding:24px 0 0;border-top:1px solid var(--line)}
+.new-here-card{background:var(--paper);color:var(--ink)}
+.new-here-card h2,.new-here-card b{color:var(--ink)}
+.new-here-card li{color:var(--muted)}
+.new-here-card .text-link{color:var(--ink)}
+.honest-card{border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0}
+.reward{background:var(--paper)}
+.reward.featured{background:var(--mist)}
+/* The goal panel keeps its box (Nils, 27 Nov): without it the bar looked worse. */
+.promise-grid>div{background:none;border-top:1px solid rgba(255,255,255,.35);border-radius:0;padding:24px 0 0}
+.problem-sources{color:var(--muted)}
+
+/* 3 Photos carry */
+.closing::after{background:linear-gradient(180deg,rgba(20,19,17,0) 25%,rgba(20,19,17,.72) 100%)!important}
+body[data-page="home"] .closing{min-height:calc(100svh - 52px);display:flex;align-items:flex-end;padding-bottom:clamp(56px,7vw,96px)!important}
+body[data-page="home"] .closing .wrap{width:100%}
+/* The circle (Nils: missed it) moves from the busy closing photo to the team: "Six of us" forms the ring. */
+body[data-page="home"] .team .team-circle{width:180px;height:180px;margin:0 0 6px -30px}
+.team-circle canvas{width:100%;height:100%;display:block}
+.bring::after{background:linear-gradient(90deg,rgba(20,19,17,.85) 0%,rgba(20,19,17,.6) 45%,rgba(20,19,17,.12) 85%)!important}
+.at-home-grid figure img{border-radius:20px}
+.at-home-grid figcaption{font-size:15px;color:var(--muted)}
+.circle-section .circle-card{background:none!important;border-radius:0;padding:24px 0 0;border-top:1px solid var(--line)}
+.circle-section .circle-card.wall{border-top:1px solid var(--ink)}
+.circle-section .wall-names li{background:var(--paper)}
+/* Try Liva must fit one screen (take 13): its headline stays on one line. */
+.showcase.demo-fit h2{font-size:clamp(30px,3vw,44px)!important}
+/* "Their home. Their choice." (Nils, 27 Nov: text over the photo was awful): the photo gets its own band on top,
+   without a veil; heading and the three promises stand below it on Paper in Ink. */
+main>.promise-section{background:var(--paper)!important;color:var(--ink)}
+/* Later on 27 Nov (Nils): no photo here at all; the section is text only. */
+.promise-section::before{display:none!important}
+.promise-section::after{display:none!important}
+.promise-section h2,.promise-section h3{color:var(--ink)!important}
+.promise-section .promise-heading p,.promise-section p,.promise-section .fine,.promise-section .promise-number{color:var(--muted)!important}
+.promise-grid>div{border-top:1px solid var(--ink)!important}
+main .promise-section .promise-grid>div{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-radius:0!important;padding:24px 0 0!important}
+/* Phones: the closing photo is bright behind the text, so the lower half darkens more. */
+@media(max-width:760px){.closing::after{background:linear-gradient(180deg,rgba(20,19,17,0) 20%,rgba(20,19,17,.55) 55%,rgba(20,19,17,.85) 100%)!important}}
+/* Phones: "€2.0m" and "€2.2m" ran into "Goal · €1.8m" under the bar; there only the goal is labelled (ticks stay). */
+@media(max-width:760px){.goal-mark:not(.goal){font-size:0!important}}
+/* Later on 27 Nov (Nils: animate the circle again and place it better): the team section is centred around it.
+   The circle forms above the heading and keeps turning while visible; the six portraits sit in one row below. */
+body[data-page="home"] .team .team-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+body[data-page="home"] .team .team-circle{width:220px;height:220px;margin:0 auto 4px}
+body[data-page="home"] .team .team-card>div{display:flex;flex-direction:column;align-items:center}
+body[data-page="home"] .team .team-card p:not(.eyebrow){margin-inline:auto;max-width:620px}
+body[data-page="home"] .team .team-actions{justify-content:center}
+body[data-page="home"] .team .team-names{grid-template-columns:repeat(6,1fr);gap:18px 28px;margin-top:48px}
+body[data-page="home"] .team .team-names .team-face{width:104px;height:104px}
+@media(max-width:900px){body[data-page="home"] .team .team-names{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){body[data-page="home"] .team .team-circle{width:180px;height:180px}body[data-page="home"] .team .team-names .team-face{width:88px;height:88px}}
+/* One screen on laptops: heading on one line, smaller circle and portraits, less padding. */
+@media(min-width:901px){
+ body[data-page="home"] main>.section.team{padding-block:clamp(40px,5vw,72px)!important}
+ body[data-page="home"] .team h2 br{display:none}
+ body[data-page="home"] .team .team-circle{width:190px;height:190px}
+ body[data-page="home"] .team .team-names{margin-top:36px}
+ body[data-page="home"] .team .team-names .team-face{width:96px;height:96px}
+}
+/* Later on 27 Nov (Nils: "Part of the room. Part of the day." did not work yet): an editorial, staggered layout
+   instead of two equal pictures side by side. Heading top left, the father with the Pad large on the left,
+   the sideboard smaller on the right and set higher, captions readable. */
+@media(min-width:901px){
+ .at-home{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:0;text-align:left;align-items:start}
+ .at-home>h2{grid-column:1/7;grid-row:1;align-self:end;margin:0 0 40px;font-size:var(--t-title)!important}
+ .at-home>h2 .liva-gradient{display:block}
+ .at-home-grid{display:contents}
+ .at-home-grid figure:nth-child(1){grid-column:1/8;grid-row:2}
+ .at-home-grid figure:nth-child(2){grid-column:8/13;grid-row:1/3;margin-top:0;align-self:start}
+ .at-home-grid figure:nth-child(1) img{aspect-ratio:3/2}
+ .at-home-grid figure:nth-child(2) img{aspect-ratio:4/5;object-position:58% 50%}
+}
+.at-home-grid img{border-radius:20px}
+.at-home-grid figcaption{font-size:17px!important;color:var(--ink)!important;margin-top:14px;max-width:420px}
+/* Later on 27 Nov (Nils: the 3D products were too small to make an impression): more of the stage for the
+   products. Compact copy at the top, the canvas starts higher and runs closer to the chapter bar. */
+@media(min-width:761px) and (min-height:601px){
+ .experience-copy{top:2.5%!important}
+ .experience-panel h2,.experience-panel h1{font-size:clamp(34px,3.4vw,50px)!important}
+ .experience-panel .intro{font-size:17px!important;max-width:620px!important;margin-top:8px!important}
+ .experience-panel .hero-actions{margin-top:12px!important}
+ .product-canvas{top:29%!important;bottom:70px!important}
+}
+/* Shorter windows (1280 × 720): the copy needs more room, so the products start lower. */
+@media(min-width:761px) and (min-height:601px) and (max-height:820px){.product-canvas{top:34%!important}}
+/* Take 15 (Nils: "cooler if the products came in as you scroll down"): the stage's canvas rises and grows into
+   place while the section scrolls in; driven by v3_product-entrance_claude_t15.js through --enter (0 → 1). */
+.product-canvas{transform:translateY(calc((1 - var(--enter,1)) * 38%)) scale(calc(.72 + .28 * var(--enter,1)));opacity:calc(.15 + .85 * var(--enter,1));transform-origin:50% 100%;will-change:transform}
+.experience-copy{opacity:calc(.2 + .8 * var(--enter,1))}
+/* Take 15 dark look for the 3D story (?look=dark or data-look="dark" on #home): a dark stage like Apple's HomePod page. */
+.product-experience.look-dark,.product-experience.look-dark .experience-stage{background:radial-gradient(ellipse 70% 60% at 50% 62%,#2a2b2f 0%,#121214 55%,#0a0a0b 100%)!important}
+.look-dark .experience-panel h1,.look-dark .experience-panel h2{color:#f5f5f7}
+.look-dark .experience-panel .intro,.look-dark .experience-panel .eyebrow,.look-dark .experience-panel .fine{color:#a1a1a6!important}
+.look-dark .experience-panel .text-link{color:#f5f5f7;text-decoration-color:#6e6e73}
+.look-dark .experience-panel .button{background:#f5f5f7;color:#1d1d1f}
+.look-dark .chapter-controls{background:rgba(255,255,255,.1)}
+.look-dark .chapter-controls button{color:#f5f5f7}
+.look-dark .chapter-controls button[aria-pressed=true]{background:#f5f5f7;color:#1d1d1f}
+.look-dark .stretch-badge{color:#d2d2d7;border-color:#3a3a3c}
+/* Later on 27 Nov (Nils: the updates page was very empty; the product in focus, like Apple). */
+.new-here-feature{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.new-here-media{margin:0;border-radius:24px;overflow:hidden;background:#f4f3f1}
+.new-here-media img{display:block;width:100%;height:auto}
+.new-here-feature .new-here-card{background:none!important;padding:0!important;border-radius:0}
+.new-here-feature .new-here-card h2{font-size:clamp(30px,3vw,44px)!important}
+@media(max-width:900px){.new-here-feature{grid-template-columns:1fr}}
+/* Roadmap: the line is filled up to "Now", the current step stands out. */
+.timeline.timeline-months{position:relative}
+.timeline.timeline-months::after{content:"";position:absolute;left:0;top:1px;height:2px;width:calc(100% / 6 * 1.5);background:var(--ink);pointer-events:none}
+.timeline.timeline-months .timeline-dot{background:var(--mist)!important;border:0!important;width:12px!important;height:12px!important}
+.timeline.timeline-months .done .timeline-dot,.timeline.timeline-months .current .timeline-dot{background:var(--ink)!important}
+.timeline.timeline-months .current .timeline-dot{box-shadow:0 0 0 6px rgba(29,28,26,.12)}
+.timeline.timeline-months .current h3::after{content:"We are here";display:block;margin-top:6px;font:500 13px/1.3 var(--body);color:var(--muted)}
+/* Workbench notes with pictures. */
+.posts-grid .post-media{aspect-ratio:4/3;border-radius:18px;overflow:hidden;margin-bottom:18px;background:#f4f3f1}
+.posts-grid .post-media img{width:100%;height:100%;object-fit:cover;display:block}
+.post-orb{display:grid;place-items:center}
+.post-orb span{width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 22% 22%,#ff7eb9,transparent 57%),radial-gradient(circle at 78% 22%,#ffc94d,transparent 57%),radial-gradient(circle at 80% 76%,#5fd3a8,transparent 57%),radial-gradient(circle at 42% 90%,#5aa8f5,transparent 58%),radial-gradient(circle at 14% 60%,#a982f0,transparent 58%),#f3eefa;animation:post-orb 9s linear infinite;filter:saturate(.9)}
+@keyframes post-orb{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.post-orb span{animation:none}}
+.posts-grid article:nth-child(3){align-self:end}
+/* Take 15 film (Nils, 27 Nov): the text small and quiet in the middle, the device large and imposing. */
+@media(min-width:761px) and (min-height:601px){
+ .experience-copy{top:3%!important;width:min(640px,90%)!important}
+ .experience-panel .eyebrow{font-size:13px!important;margin-bottom:4px!important}
+ .experience-panel h2,.experience-panel h1{font-size:clamp(24px,2.2vw,32px)!important;letter-spacing:-.02em;line-height:1.15}
+ .experience-panel h2 br{display:none}
+ .experience-panel .intro{font-size:15px!important;line-height:1.45;color:var(--muted)!important;max-width:520px!important;margin-top:6px!important}
+ .experience-panel .hero-actions{margin-top:10px!important;gap:20px!important}
+ .experience-panel .hero-actions .button{min-height:38px!important;padding:6px 18px!important;font-size:15px!important}
+ .experience-panel>.text-link,.experience-panel .hero-actions .text-link{font-size:15px!important}
+ .experience-panel .stretch-badge{font-size:13px!important;margin-top:8px!important}
+ .product-canvas,.product-canvas[style]{top:20%!important;bottom:64px!important}
+}
+@media(min-width:761px) and (min-height:601px) and (max-height:820px){.product-canvas{top:24%!important}}
+/* "Part of the room" as a picture moment (Nils, 27 Nov, still the weakest): heading small and centred, one picture across
+   the full window, then two portrait pictures side by side. Overrides the staggered layout above. */
+.at-home{display:block!important;text-align:center!important;max-width:none!important;padding-inline:0!important}
+.at-home>h2{font-size:clamp(28px,2.6vw,40px)!important;margin:0 auto clamp(28px,3vw,44px)!important;padding-inline:22px}
+.at-home>h2 .liva-gradient{display:inline!important}
+.at-home-film{display:grid!important;grid-template-columns:1fr 1fr;gap:clamp(10px,1.2vw,18px);padding-inline:clamp(10px,1.2vw,18px);margin:0}
+.at-home-film figure{grid-column:auto!important;grid-row:auto!important;margin:0!important;position:relative;border-radius:22px;overflow:hidden}
+.at-home-film figure:first-child{grid-column:1/-1!important}
+.at-home-film img{display:block;width:100%;border-radius:0!important;object-fit:cover}
+.at-home-film figure:first-child img{aspect-ratio:auto!important;height:min(82svh,820px);object-position:50% 40%}
+.at-home-film figure:not(:first-child) img{aspect-ratio:4/5!important;max-height:86svh}
+.at-home-film figure:nth-child(2) img{object-position:50% 50%}
+.at-home-film figure:nth-child(3) img{object-position:48% 50%}
+.at-home-film figcaption{position:absolute;left:0;right:0;bottom:0;margin:0!important;max-width:none!important;padding:56px 26px 22px;text-align:left;color:#fff!important;font-size:19px!important;font-weight:600;letter-spacing:-.01em;background:linear-gradient(180deg,rgba(20,19,17,0),rgba(20,19,17,.55))}
+@media(max-width:760px){.at-home-film{grid-template-columns:1fr}.at-home-film figure:first-child img{height:62svh}.at-home-film figure:not(:first-child) img{aspect-ratio:4/5!important}}
+/* 1280 × 720: the products start a little lower, so the buttons never touch the Pad. */
+@media(min-width:761px) and (min-height:601px) and (max-height:820px){.product-canvas{top:27%!important}}
+/* Take 15 room demo (Nils, 27 Nov: the demo should play in a realistic room; "Part of the room" goes). One photo of a
+   living room fills the stage; the live Pad app sits on the Pad's screen in the photo, the remote's keys are the buttons,
+   the wishes float in the room and the helper's phone stands in front of the sofa. v3_try_claude_t15.js sizes the phone. */
+.room-demo#how-it-works{padding-block:clamp(40px,5vw,72px)!important}
+.room-demo .section-heading{margin-bottom:clamp(18px,2vw,28px)!important}
+.room-demo #showcase-heading{font-size:clamp(28px,2.7vw,42px)!important}
+.room-demo #showcase-heading br{display:none}
+.room-demo .section-heading>p{font-size:17px!important;margin-top:8px!important}
+.sc-stage.room{position:relative;display:block!important;width:min(100%,calc((100svh - 52px - 300px) * 1.5066));aspect-ratio:1600/1062;margin:0 auto!important;padding:0!important}
+.room .sc-home{position:absolute!important;inset:0;margin:0!important;padding:0!important;display:block!important}
+.room .try-stage{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(29,28,26,.35)}
+.room .try-canvas{position:absolute;inset:0}
+.try-photo{display:block;width:100%;height:100%;object-fit:cover}
+.try-screen{position:absolute;left:0;top:0;width:1200px!important;height:834px!important;transform-origin:0 0;filter:brightness(.985) saturate(.96);pointer-events:none}
+.try-glow{position:absolute;transform:translate(-50%,-50%) scale(calc(1 + var(--press,0) * .12));border-radius:50%;pointer-events:none;opacity:0;transition:opacity .35s;
+ background:conic-gradient(#ff7eb9,#ffc94d,#5fd3a8,#5aa8f5,#a982f0,#ff7eb9);-webkit-mask:radial-gradient(circle,transparent 52%,#000 56%,#000 64%,transparent 74%);mask:radial-gradient(circle,transparent 52%,#000 56%,#000 64%,transparent 74%);filter:blur(3px)}
+.try-glow.on{opacity:.95;animation:try-glow-spin 3s linear infinite}
+@keyframes try-glow-spin{to{rotate:360deg}}
+.room .try-hot{z-index:3}
+.room .try-wishes{position:absolute!important;left:2.5%;bottom:5%;z-index:4;width:min(320px,30%);margin:0!important;padding:14px;gap:8px!important;align-items:stretch!important;
+ background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-radius:22px;box-shadow:0 18px 40px -20px rgba(29,28,26,.4)}
+.room .try-wishes p{text-align:left!important;font-size:14px!important;margin:0 0 2px 4px!important}
+.room .try-wishes button{font-size:15px!important;padding:10px 14px!important;text-align:left!important;box-shadow:none!important;background:rgba(255,255,255,.9)!important}
+.room .try-again{position:absolute!important;left:2.5%;bottom:5%;z-index:4;margin:0!important}
+.room .sc-home figcaption,.room .sc-mobile figcaption{display:none!important}
+.room .sc-mobile{position:absolute!important;right:3%;top:50%;transform:translateY(-50%);margin:0!important;padding:0!important;z-index:4}
+.room .sc-iphone{zoom:var(--phone-zoom,.8);box-shadow:0 0 0 2px #d4d6da,0 0 0 3.5px #a7acb4,0 40px 60px -24px rgba(0,0,0,.45)!important}
+.room-demo .sc-steps{margin-top:clamp(14px,1.6vw,22px)!important;max-width:1040px}
+.room-demo .sc-steps button{padding:10px 4px 0;font-size:14px;line-height:1.35}
+.room-demo .sc-note{display:none}
+@media(max-width:760px){
+ .sc-stage.room{width:100%;aspect-ratio:auto}
+ .room .sc-home{position:relative!important;aspect-ratio:1600/1062}
+ .room .try-stage{border-radius:18px}
+ .room .try-wishes{position:static!important;width:auto;margin-top:12px!important}
+ .room .try-wishes[hidden]{display:none!important}
+ .room .try-again{position:static!important;margin-top:12px!important}
+ .room .sc-mobile{position:relative!important;right:auto;top:auto;transform:none;display:flex!important;justify-content:center;margin-top:18px!important}
+ .room .sc-iphone{zoom:.9}
+}
+.room .try-canvas canvas.try-screen{width:1200px!important;height:834px!important;cursor:default}
+.room .sc-mobile{right:1.8%!important}
+/* Take 15 side by side (Nils, 27 Nov): the text stands left of the model, the model large on the right. */
+@media(min-width:900px) and (min-height:601px){
+ .experience-copy{left:max(28px,calc((100% - 1240px) / 2))!important;top:50%!important;transform:translateY(-50%)!important;width:min(400px,32%)!important;text-align:left!important}
+ .experience-panel{text-align:left!important}
+ .experience-panel h2,.experience-panel h1{font-size:clamp(30px,2.8vw,44px)!important;line-height:1.08}
+ .experience-panel h2 br{display:inline!important}
+ .experience-panel .intro{margin:14px 0 0!important;max-width:380px!important;font-size:16px!important}
+ .experience-panel .hero-actions{justify-content:flex-start!important;margin-top:20px!important}
+ .experience-panel .stretch-badge{margin-left:0!important}
+ .product-canvas,.product-canvas[style]{top:2%!important;bottom:70px!important;left:min(36%,calc(max(28px,(100% - 1240px) / 2) + 420px))!important;right:0!important;width:auto!important}
+}
+@media(min-width:900px) and (min-height:601px){
+ /* The soft floor shadow was cut off at the canvas' left edge and showed as a vertical seam; the edge fades out. */
+ .product-canvas{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}
+}
+/* Timeline story: the texts scroll on the left, the stage with the models stays on the right. */
+.timeline-story{position:relative}
+.timeline-story>.experience-copy{position:absolute!important;inset:0 auto 0 max(28px,calc((100% - 1240px) / 2))!important;top:0!important;transform:none!important;width:min(400px,32%)!important;height:100%;z-index:2;pointer-events:none;opacity:1!important}
+.timeline-story .experience-panel{position:absolute!important;left:34px!important;right:0;top:0;transform:translateY(-50%)!important;opacity:.28!important;visibility:visible!important;transition:opacity .45s ease!important;pointer-events:auto}
+.timeline-story .experience-panel.active{opacity:1!important}
+.timeline-story .experience-panel::before{content:"";position:absolute;left:-34px;top:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px #c8c5bf;transition:background .3s,box-shadow .3s}
+.timeline-story .experience-panel.active::before{background:var(--ink);box-shadow:0 0 0 6px rgba(29,28,26,.1)}
+.timeline-story .story-line{position:absolute;left:6px;width:2px;background:#dedad3}
+.timeline-story .experience-bottom{display:none!important}
+.timeline-story .product-canvas,.timeline-story .product-canvas[style]{bottom:3%!important}
+/* Nils, 27 Nov: more space between the texts, only the current one visible. About one screen of scrolling per
+   chapter, so the texts are a screen apart; the others fade out completely (the line and the dots stay). */
+@media(min-width:900px) and (min-height:601px){
+ .product-experience.timeline-story{height:calc(6 * 100svh)!important;min-height:0!important}
+ .timeline-story .experience-panel{opacity:0!important;transition:opacity .5s ease!important}
+ .timeline-story .experience-panel.active{opacity:1!important}
+ .timeline-story .experience-panel::before{opacity:1}
+}
+/* Text stands, then changes quickly (Nils, 27 Nov). Replaces the scrolling column above: the copy stays in the sticky
+   stage as a left column, each text centred; v3_product-entrance_claude_t15.js sets --o and --dy from the scroll. */
+@media(min-width:900px) and (min-height:601px){
+ .timeline-story .experience-copy{position:absolute!important;inset:0 auto 70px max(28px,calc((100% - 1240px) / 2))!important;transform:none!important;width:min(420px,32%)!important;height:auto!important;pointer-events:none}
+ .timeline-story .experience-panel{position:absolute!important;left:40px!important;right:0;top:50%!important;transform:translateY(calc(-50% + var(--dy,0px)))!important;opacity:var(--o,0)!important;transition:none!important}
+ .timeline-story .experience-panel::before{display:none}
+ .timeline-story .story-line{display:none}
+ .timeline-story .story-dots{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;padding:6px 0}
+ .timeline-story .story-dots::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:2px;background:#dedad3}
+ .timeline-story .story-dots span{position:relative;width:12px;height:12px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px #c8c5bf;transition:background .25s,box-shadow .25s,transform .25s}
+ .timeline-story .story-dots span.on{background:var(--ink);box-shadow:none;transform:scale(1.15)}
+}
+@media(min-width:900px) and (min-height:601px){.timeline-story .product-canvas,.timeline-story .product-canvas[style]{top:5%!important;bottom:5%!important}}
+/* Smooth, timed text change (Nils, 27 Nov: not smooth enough). Hidden texts wait below; the one that leaves goes up. */
+@media(min-width:900px) and (min-height:601px){
+ .timeline-story .experience-panel{opacity:0!important;transform:translateY(calc(-50% + 28px))!important;transition:opacity .45s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)!important}
+ .timeline-story .experience-panel.gone-up{transform:translateY(calc(-50% - 28px))!important}
+ .timeline-story .experience-panel.shown{opacity:1!important;transform:translateY(-50%)!important;transition-delay:.12s!important}
+}
+/* P11 room photo (2688 x 1152): wider stage, the phone stands in the free space by the armchair. */
+.sc-stage.room{width:min(100%,calc((100svh - 52px - 280px) * 2.3333))!important;aspect-ratio:2688/1152!important}
+.room .sc-mobile{right:6%!important}
+@media(max-width:760px){.sc-stage.room{width:100%!important;aspect-ratio:auto!important}.room .sc-home{aspect-ratio:2688/1152!important}}
+/* Closing photo P12 (Nils, 27 Nov: new picture for the end of the home page): wide doorstep scene; the text stands
+   bottom left over the quiet street, so it never covers the bag or the faces. */
+.closing::before{background-image:url(assets/v3_p12-doorstep-wide_gpt_t1.jpg)!important;background-position:62% 40%!important}
+body[data-page="home"] .closing::after{background:linear-gradient(90deg,rgba(20,19,17,.62) 0%,rgba(20,19,17,.25) 38%,rgba(20,19,17,0) 60%),linear-gradient(180deg,rgba(20,19,17,0) 45%,rgba(20,19,17,.55) 100%)!important}
+body[data-page="home"] .closing .wrap{text-align:left!important;max-width:1240px!important;margin:0 auto!important}
+body[data-page="home"] .closing h2{max-width:560px}
+body[data-page="home"] .closing .closing-actions{justify-content:flex-start!important}
+@media(max-width:760px){.closing::before{background-position:68% 40%!important}}
+.closing::before{background-position:4% 40%!important}
+body[data-page="home"] .closing h2{max-width:470px;font-size:clamp(32px,3.2vw,46px)!important}
+@media(max-width:760px){.closing::before{background-position:60% 40%!important}}
+@media(min-width:761px){body[data-page="home"] .closing h2{font-size:clamp(28px,2.5vw,38px)!important;max-width:380px}
+ body[data-page="home"] .closing .wrap{padding-left:max(28px,calc((100% - 1240px) / 2))!important;max-width:none!important}}
+/* Nils, 27 Nov: the bar left of the story was too coarse. Hairline, tiny dots, the current chapter a short dark stroke. */
+@media(min-width:900px) and (min-height:601px){
+ .timeline-story .story-dots{gap:14px;padding:4px 0}
+ .timeline-story .story-dots::before{left:2px;width:1px;background:#e4e1db}
+ .timeline-story .story-dots span{width:5px;height:5px;box-shadow:none;background:#cfcbc4;transition:height .35s cubic-bezier(.2,.7,.2,1),background .35s,border-radius .35s}
+ .timeline-story .story-dots span.on{height:20px;border-radius:3px;background:var(--ink);transform:none}
+ .timeline-story .experience-panel{left:28px!important}
+}
+/* Nils, 27 Nov: the phone a little further left, in front of the window. */
+.room .sc-mobile{right:13%!important}
+@media(max-width:760px){.room .sc-mobile{right:auto!important}}
+/* Nils, 27 Nov: the extra glowing ring over the talk key looked out of place (the real ring already glows in the photo).
+   Gone; the Pad screen shows that Liva is listening. */
+.try-glow{display:none!important}
+/* Nils, 27 Nov: the closing smaller, showing the full width of the picture: the section takes the photo's own
+   proportions (2688 x 1152), so nothing is cropped at the sides. */
+@media(min-width:761px){
+ body[data-page="home"] .closing{min-height:0!important;height:auto!important;aspect-ratio:2688/1152;padding-block:0 clamp(32px,4vw,56px)!important}
+ .closing::before{background-size:cover!important;background-position:50% 50%!important}
+}
+/* Nils, 27 Nov: the empty white area above "Supporter" looked weird; the name wall fills a grey picture area like the photos. */
+.reward-media.wall-mini{background:#ebe8e2!important;padding:22px 18px!important;gap:7px!important;align-content:center}
+.wall-mini span{background:#fff!important;font-size:13px!important}
+.wall-mini .you{background:transparent!important}
+.wall-mini span{font-size:15px!important;padding:6px 14px 6px 6px!important}
+/* Nils, 27 Nov: the founders' wall on Community was far too much. Only the team and a few names, no towns, all in the
+   same light pills; "Bring someone in" with normal-sized buttons. */
+.circle-section .wall-names li:nth-child(n+14){display:none}
+.circle-section .wall-names small{display:none}
+.circle-section .wall-names li,.circle-section .wall-names .wall-team{background:var(--paper)!important;color:var(--ink)!important;font-weight:500;font-size:14px}
+.circle-section .wall-names .wall-you{background:transparent!important}
+.circle-section .wall-names{gap:8px!important;max-width:620px}
+.bring-actions{align-items:flex-start!important;gap:10px!important}
+.bring-actions .button{width:auto!important;min-height:44px!important;padding:10px 22px!important;font-size:16px!important}
+.circle-section .wall-names li:nth-child(n+13){display:none}
+.bring-actions{justify-items:start!important}
+/* Nils, 27 Nov: the team still too much. The portraits become a small overlapping row (names stay in the text above and
+   for screen readers), the circle a little smaller. */
+body[data-page="home"] .team .team-names{display:flex!important;justify-content:center;gap:0!important;margin-top:34px!important}
+body[data-page="home"] .team .team-names li{font-size:0!important;gap:0!important;margin-left:-10px}
+body[data-page="home"] .team .team-names li:first-child{margin-left:0}
+body[data-page="home"] .team .team-names .team-face{width:56px!important;height:56px!important;box-shadow:0 0 0 3px #fff}
+body[data-page="home"] .team .team-circle{width:150px!important;height:150px!important}
+/* Nils, 27 Nov: everything too close together, the founders' wall not prominent and lame. The wall becomes its own
+   moment: centred, a large count, the names as a big typographic wall (team dark, others pale), "+ Your name" as a
+   button; generous space before and after. */
+.circle-section .circle-grid{column-gap:clamp(32px,5vw,80px)!important;row-gap:0!important;margin-top:0!important}
+.circle-section .circle-card:not(.wall){padding:28px 0 0!important}
+.circle-section .circle-card.wall{grid-column:1/-1!important;display:block!important;text-align:center;border-top:0!important;padding:clamp(96px,11vw,160px) 0 clamp(72px,8vw,120px)!important}
+.circle-card.wall>.tiny-label{display:block;margin-bottom:14px}
+.circle-card.wall>h3{font-family:var(--display)!important;font-weight:700!important;font-size:clamp(40px,4.4vw,64px)!important;letter-spacing:-.03em!important;line-height:1.04!important;margin:0 auto 26px!important}
+.circle-card.wall>.wall-count{font-size:18px!important;color:var(--muted);margin:0 auto 48px!important;display:flex;flex-direction:column;align-items:center;gap:4px}
+.circle-card.wall>.wall-count strong{font-size:clamp(64px,7vw,104px)!important;line-height:1;letter-spacing:-.04em;color:var(--ink);margin:0!important}
+.circle-section .wall-names{max-width:980px!important;margin:0 auto!important;justify-content:center!important;gap:6px 26px!important;max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+.circle-section .wall-names li,.circle-section .wall-names li:nth-child(n){display:inline-flex!important;background:none!important;padding:0!important;font-family:var(--display);font-weight:700!important;font-size:clamp(24px,2.4vw,34px)!important;letter-spacing:-.02em;color:#c9c5be!important;line-height:1.35}
+.circle-section .wall-names .wall-team{color:var(--ink)!important}
+.circle-section .wall-names .wall-dot,.circle-section .wall-names small{display:none!important}
+.circle-section .wall-names .wall-you{order:-1;color:var(--ink)!important;box-shadow:inset 0 0 0 2px var(--ink)!important;border-radius:999px;padding:2px 22px 4px!important;margin-right:6px}
+.circle-section .wall-names li:nth-child(n+8){order:2}
+.circle-card.wall>.wall-note{margin:40px auto 0!important;font-size:14px!important;color:var(--muted)}
+.circle-section .bring{margin-top:clamp(24px,3vw,48px)!important}
+.circle-section .wall-names li.wall-team:nth-child(n){color:var(--ink)!important}
+.circle-section .wall-names li.wall-you:nth-child(n){color:var(--ink)!important;padding:2px 22px 5px!important}
+.circle-section .circle-grid{grid-template-columns:1fr 1fr!important}
+/* The phone chain as a story (Nils, 27 Nov: the problem part was soulless). Messages appear one after another when the
+   section comes into view (class .play from v3_product-entrance_claude_t15.js). */
+.phone-chain{max-width:640px;margin:clamp(8px,2vw,24px) auto clamp(64px,7vw,104px);display:flex;flex-direction:column;gap:22px}
+.chain-step{max-width:78%;display:flex;flex-direction:column;gap:6px}
+.chain-step.from{align-self:flex-start;text-align:left}
+.chain-step.to{align-self:flex-end;text-align:right;align-items:flex-end}
+.chain-step p{margin:0;padding:14px 20px;border-radius:22px;font-size:19px;line-height:1.4}
+.chain-step.from p{background:#efede8;color:var(--ink);border-bottom-left-radius:6px}
+.chain-step.to p{background:var(--ink);color:#fff;border-bottom-right-radius:6px}
+.chain-step p.chain-missed{background:transparent!important;color:var(--muted)!important;box-shadow:inset 0 0 0 1.5px #dcd8d1;font-size:16px}
+.chain-who{font-size:13px;font-weight:600;color:var(--ink)}
+.chain-time{font-size:13px;color:var(--muted)}
+.chain-end{margin:18px 0 0;text-align:center;font-family:var(--display);font-weight:700;font-size:clamp(26px,2.6vw,36px);letter-spacing:-.02em;line-height:1.15}
+.phone-chain>*{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.phone-chain.play>*{opacity:1;transform:none}
+.phone-chain.play>:nth-child(2){transition-delay:.7s}
+.phone-chain.play>:nth-child(3){transition-delay:1.4s}
+.phone-chain.play>:nth-child(4){transition-delay:2.3s}
+.phone-chain.play>:nth-child(5){transition-delay:3.1s}
+@media(prefers-reduced-motion:reduce){.phone-chain>*{opacity:1;transform:none;transition:none}}
+@media(min-width:1000px){body[data-page="home"] #problem{min-height:0!important;display:block!important}}
+/* Nils, 27 Nov: check the whitespace between sections, not too little, not too much. One rhythm on every page: about
+   104 px above and below each section on laptops (about 200 px between two sections on the same ground, measured), a
+   little more before the footer; the first section after a page head starts close to it. */
+main>.section:not(.demo-fit):not(.room-demo):not(.team),main>.promise-section{padding-block:clamp(64px,7.2vw,104px)!important}
+.page-head+.section{padding-top:clamp(24px,3vw,40px)!important}
+main>.section:last-child{padding-bottom:clamp(88px,9vw,128px)!important}
+.journey .timeline{margin-bottom:0!important}
+/* Nils, 27 Nov: the opener's text a little smaller, so the photo has more room. */
+.vision-hero h1{font-size:clamp(44px,4.8vw,70px)!important;line-height:1.02!important}
+.vision-copy .vision-kicker{font-size:clamp(16px,1.3vw,19px)!important;margin-bottom:10px!important}
+.vision-lead{font-size:clamp(17px,1.35vw,20px)!important;max-width:500px!important;line-height:1.45!important}
+.vision-actions .button{min-height:48px!important;padding:10px 24px!important;font-size:17px!important}
+/* Founders' wall: the colourful dots come back in front of each name (Nils), as small solid circles. */
+.circle-section .wall-names .wall-dot{display:inline-block!important;width:.42em!important;height:.42em!important;font-size:0!important;border-radius:50%;margin-right:.32em;vertical-align:.08em;background:var(--orb,#c9c5be)!important;flex:0 0 auto}
+.circle-section .wall-names li{align-items:center}
+.circle-section .wall-names .wall-team:nth-child(1){--orb:#ff7eb9}.circle-section .wall-names .wall-team:nth-child(2){--orb:#ff9e5e}
+.circle-section .wall-names .wall-team:nth-child(3){--orb:#ffc94d}.circle-section .wall-names .wall-team:nth-child(4){--orb:#5fd3a8}
+.circle-section .wall-names .wall-team:nth-child(5){--orb:#5aa8f5}.circle-section .wall-names .wall-team:nth-child(6){--orb:#a982f0}
+.circle-section .wall-names .wall-you .wall-dot{display:none!important}
+.circle-section .wall-names li:not(.wall-team) .wall-dot{opacity:.55}
+/* Whitespace: the problem section ends closer to the 3D story, whose stage already starts with air above the product. */
+body[data-page="home"] main>#problem{padding-bottom:clamp(32px,3vw,48px)!important}
+.circle-section .wall-names .wall-dot{width:clamp(10px,.9vw,14px)!important;height:clamp(10px,.9vw,14px)!important;margin-right:10px!important}
+/* Promise illustrations (Nils, 27 Nov: not only text). White tiles in the app style above each promise. */
+.promise-grid>div{display:flex;flex-direction:column}
+.promise-art{height:170px;border-radius:22px;background:#fff;margin:0 0 22px;display:flex;align-items:center;justify-content:center;gap:16px;box-shadow:0 1px 2px rgba(29,28,26,.04),0 12px 30px -18px rgba(29,28,26,.18)}
+.main>.promise-section .promise-grid>div{border-top:0!important}
+main .promise-section .promise-grid>div{border-top:0!important;padding-top:0!important}
+/* Control: a switch that turns itself off and on */
+.art-switch .sw{width:74px;height:42px;border-radius:21px;background:#1d1c1a;position:relative;animation:sw-bg 5s ease-in-out infinite}
+.art-switch .sw i{position:absolute;top:4px;left:36px;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);animation:sw-knob 5s ease-in-out infinite}
+.art-switch .sw-label{display:flex;flex-direction:column;font-size:14px;color:var(--muted);line-height:1.3}
+.art-switch .sw-label b{color:var(--ink);font-weight:600}
+.art-switch em{font-style:normal}
+.art-switch .off{display:none}
+@keyframes sw-knob{0%,40%{left:36px}50%,90%{left:4px}100%{left:36px}}
+@keyframes sw-bg{0%,40%{background:#1d1c1a}50%,90%{background:#d8d5cf}100%{background:#1d1c1a}}
+/* Privacy: what the family sees */
+.art-card{flex-direction:column;gap:12px}
+.art-card .card{display:flex;align-items:center;gap:12px;background:#f5f3ef;border-radius:14px;padding:10px 16px 10px 10px;min-width:230px}
+.art-card .ic{width:36px;height:36px;border-radius:10px;background:#5fd3a833;position:relative}
+.art-card .ic::after{content:"";position:absolute;inset:11px;border-radius:50%;background:#5fd3a8}
+.art-card .tx{display:flex;flex-direction:column;line-height:1.25}
+.art-card .tx b{font-size:15px;font-weight:600}
+.art-card .tx small{font-size:13px;color:var(--muted)}
+.art-card .lock{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+/* Choice: the circle they know, and a way to invite */
+.art-circle{gap:22px}
+.art-circle .ring{width:110px;height:110px;position:relative;animation:ring-turn 24s linear infinite}
+.art-circle .ring i{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--c);transform:rotate(var(--a)) translateY(-44px)}
+.art-circle .ring b{position:absolute;inset:36px;border-radius:50%;background:radial-gradient(circle at 22% 22%,#ff7eb9,transparent 57%),radial-gradient(circle at 78% 22%,#ffc94d,transparent 57%),radial-gradient(circle at 80% 76%,#5fd3a8,transparent 57%),radial-gradient(circle at 42% 90%,#5aa8f5,transparent 58%),radial-gradient(circle at 14% 60%,#a982f0,transparent 58%),#f3eefa}
+.art-circle .invite{font-size:14px;font-weight:600;padding:8px 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #1d1c1a}
+@keyframes ring-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.art-switch .sw,.art-switch .sw i,.art-circle .ring{animation:none}}
+.art-card .lock{white-space:nowrap}
+.art-card .lock svg{flex:0 0 auto}
+.art-switch .sw-label em{display:block!important;height:18px;position:relative}
+.art-switch .sw-label .on,.art-switch .sw-label .off{position:absolute;left:0;animation:sw-on 5s ease-in-out infinite}
+.art-switch .sw-label .off{animation-name:sw-off}
+.art-switch .sw-label{min-width:150px;padding-bottom:18px;position:relative}
+.art-switch .sw-label .on,.art-switch .sw-label .off{top:20px}
+@keyframes sw-on{0%,44%{opacity:1}50%,94%{opacity:0}100%{opacity:1}}
+@keyframes sw-off{0%,44%{opacity:0}50%,94%{opacity:1}100%{opacity:0}}
+/* Nils, 27 Nov: the spacing around the page heads was odd (about 200 px above, 40 px below). Balanced now: a little less
+   above, more below, so the head sits in the middle of its own space. */
+.page-head{padding-block:clamp(64px,6.5vw,96px) clamp(56px,5vw,80px)!important}
+.page-head+.section{padding-top:clamp(24px,2.5vw,32px)!important}
+/* Privacy art on small screens: the note may wrap inside its tile. */
+@media(max-width:600px){.art-card .lock{white-space:normal;text-align:center;padding:0 16px}}
+/* Phone chain on a real phone (Nils, 27 Nov: the messages did not look like a phone). Anna's iPhone with the family chat in
+   the style of Messages; next to it the line "Next time, she won't call at all."; then the numbers. */
+.chain-wrap{display:flex;align-items:center;justify-content:center;gap:clamp(40px,6vw,96px);margin:clamp(8px,2vw,24px) auto clamp(64px,7vw,104px);max-width:1040px}
+.chain-phone{flex:0 0 auto;width:300px;padding:10px;border-radius:50px;background:#1d1c1a;box-shadow:0 0 0 2px #d4d6da,0 0 0 3.5px #a7acb4,0 40px 70px -36px rgba(29,28,26,.45)}
+.chain-screen{border-radius:40px;background:#fff;overflow:hidden;height:560px;display:flex;flex-direction:column;position:relative}
+.chain-status{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 4px;font:600 14px/1 -apple-system,BlinkMacSystemFont,sans-serif}
+.chain-status i{width:24px;height:11px;border-radius:3px;box-shadow:inset 0 0 0 1.5px #1d1c1a;position:relative}
+.chain-status i::after{content:"";position:absolute;inset:2.5px 6px 2.5px 2.5px;background:#1d1c1a;border-radius:1px}
+.chain-head{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;border-bottom:1px solid #ececec;background:#f9f9f9}
+.chain-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(#a5a9b1,#8c9098);color:#fff;display:grid;place-items:center;font:600 17px/1 -apple-system,sans-serif}
+.chain-head b{font:600 13px/1.2 -apple-system,sans-serif}
+.chain-head small{font:400 11px/1.2 -apple-system,sans-serif;color:#8e8e93}
+.chain-wrap .phone-chain{flex:1;display:flex;flex-direction:column;gap:8px;padding:14px 12px;margin:0!important;max-width:none!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif}
+.chain-sys{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 6px!important;font-size:12px!important;color:#8e8e93}
+.msg{display:flex;flex-direction:column;max-width:78%}
+.msg p{margin:0!important;padding:8px 13px!important;border-radius:18px;font-size:15px!important;line-height:1.3!important}
+.msg.in{align-self:flex-start}
+.msg.in p{background:#e9e9eb;color:#000}
+.msg.out{align-self:flex-end;align-items:flex-end}
+.msg.out p{background:#0a84ff;color:#fff}
+.msg .who{font-size:11px;color:#8e8e93;margin:0 0 2px 12px}
+.msg .when{font-size:11px;color:#8e8e93;margin:3px 8px 0}
+.chain-wrap .chain-end{text-align:left!important;margin:0!important;max-width:380px;font-size:clamp(30px,3vw,44px)!important}
+@media(max-width:760px){.chain-wrap{flex-direction:column}.chain-wrap .chain-end{text-align:center!important}}
+.chain-wrap .chain-end{color:var(--ink)!important}
+/* Nils, 27 Nov: the closing text sat oddly on the man's arm. The photo stands free across the full width (its own
+   proportions), heading and button centred below it on the light ground. */
+@media(min-width:761px){
+ body[data-page="home"] .closing{aspect-ratio:auto!important;background:var(--paper)!important;padding:calc(100vw * 1152 / 2688 + clamp(56px,6vw,88px)) 0 clamp(72px,8vw,112px)!important;display:block!important;min-height:0!important}
+ body[data-page="home"] .closing::before{inset:0 0 auto 0!important;height:calc(100vw * 1152 / 2688)!important;background-position:50% 50%!important;background-size:cover!important}
+ body[data-page="home"] .closing::after{display:none!important}
+ body[data-page="home"] .closing .wrap{text-align:center!important;padding-left:0!important;max-width:none!important}
+ body[data-page="home"] .closing h2{color:var(--ink)!important;max-width:none!important;font-size:clamp(34px,3.4vw,50px)!important;margin:0 auto!important}
+ body[data-page="home"] .closing .closing-actions{justify-content:center!important}
+ body[data-page="home"] .closing .button.light{background:var(--ink)!important;color:#fff!important}
+}
+.chain-wrap .chain-end span{display:block;margin-top:10px;color:var(--muted)}
+/* Nils, 27 Nov: the type a little smaller everywhere, like in the 3D story; it looks cleaner. One scale for the site:
+   page titles about 64 px, section titles about 46 px, text 17 px (at 1440 px). */
+:root{--t-display:clamp(40px,4.4vw,64px);--t-title:clamp(30px,3.2vw,46px);--t-text:17px}
+h1,.page-head h1{font-size:var(--t-display)!important}
+h2{font-size:var(--t-title)!important}
+.experience-panel h2,.experience-panel h1{font-size:clamp(28px,2.6vw,40px)!important}
+body,p,li,.section-heading>p,.promise-heading>p,.page-head>p:last-child,.team-card p:not(.eyebrow),.posts-grid p{font-size:var(--t-text)}
+.section-heading>p,.page-head>p:last-child,.promise-heading>p{font-size:18px!important}
+h3,.promise-grid h3,.circle-card h3,.posts-grid h3{font-size:clamp(20px,1.6vw,24px)!important}
+.problem-facts strong{font-size:clamp(34px,3.4vw,50px)!important}
+.vision-hero h1{font-size:clamp(40px,4.4vw,64px)!important}
+.circle-card.wall>h3{font-size:var(--t-title)!important}
+.circle-card.wall>.wall-count strong{font-size:clamp(52px,5.4vw,80px)!important}
+.circle-section .wall-names li,.circle-section .wall-names li:nth-child(n){font-size:clamp(20px,2vw,28px)!important}
+.chain-wrap .chain-end{font-size:clamp(26px,2.6vw,38px)!important}
+body[data-page="home"] .closing h2{font-size:clamp(28px,2.8vw,40px)!important}
+.reward h3{font-size:clamp(22px,1.8vw,26px)!important}
+.reward-price{font-size:26px!important}
+.chain-step p,.reward p,.rung p,.faq-list summary{font-size:17px}
+#showcase-heading{font-size:clamp(26px,2.4vw,36px)!important}
+/* Nils, 27 Nov: the opener's text sat too low. It now sits in the middle of the picture, a touch above centre. */
+@media(min-width:761px){.vision-hero{align-items:center!important}.vision-copy{padding-bottom:clamp(24px,5vh,64px)!important}}
+
+/* Mum's orange rotary telephone next to Anna's iPhone (Nils, 27 Nov, P13b): the call starts on the old phone and ends in the chat.
+   It sits low on the left and the iPhone overlaps it a little, so the two read as one scene. */
+.chain-wrap{max-width:1180px!important;gap:clamp(32px,4vw,72px)!important}
+.chain-landline{flex:0 0 auto;width:clamp(220px,22vw,320px);height:auto;align-self:flex-end;margin:0 calc(-1 * clamp(70px,7vw,110px)) 18px 0;position:relative;z-index:0;filter:drop-shadow(0 30px 28px rgba(29,28,26,.22))}
+.chain-wrap .chain-phone{position:relative;z-index:1}
+@media(max-width:760px){.chain-landline{width:200px;align-self:center;margin:0 0 -40px}}
+
+/* Closing back over the photo (Nils, 27 Nov: "ganz unten den text wieder über das Bild"). Full-width P12, text top-left over the
+   calm part of the picture, so it covers no one; a soft gradient from the top-left keeps it readable. */
+@media(min-width:761px){
+ body[data-page="home"] .closing{aspect-ratio:2688/1152!important;height:auto!important;min-height:0!important;padding:clamp(48px,5vw,80px) 0 0!important;display:flex!important;align-items:flex-start!important;background:none!important}
+ body[data-page="home"] .closing::before{inset:0!important;height:auto!important;background-size:cover!important;background-position:50% 50%!important}
+ body[data-page="home"] .closing::after{display:block!important;content:""!important;position:absolute!important;inset:0!important;pointer-events:none;background:linear-gradient(165deg,rgba(20,18,16,.55) 0%,rgba(20,18,16,.25) 30%,rgba(20,18,16,0) 55%)!important}
+ body[data-page="home"] .closing .wrap{position:relative;z-index:1;text-align:left!important;max-width:none!important;padding-left:clamp(24px,5vw,80px)!important}
+ body[data-page="home"] .closing h2{color:#fff!important;max-width:420px!important;margin:0!important;font-size:clamp(26px,2.4vw,36px)!important;text-shadow:0 1px 14px rgba(0,0,0,.25)}
+ body[data-page="home"] .closing .closing-actions{justify-content:flex-start!important}
+ body[data-page="home"] .closing .button.light{background:#fff!important;color:var(--ink)!important}
+}
+
+/* The family-chat phone as the current iPhone (Nils, 27 Nov: "wrong proportions, make it the newest iPhone"): iPhone 17 Pro,
+   402 x 874 pt screen (1 : 2.17), thin even bezel, outer radius about 14 % of the width, Dynamic Island 126 x 37 pt at 11 pt from
+   the top, status bar beside it. Scale here: 1 pt = 0.68 px. */
+.chain-phone{width:286px!important;padding:6px!important;border-radius:44px!important;background:#121212!important;
+ box-shadow:0 0 0 1.5px #c9ccd1,0 0 0 3px #9ea3ab,0 40px 70px -36px rgba(29,28,26,.45)!important;position:relative}
+.chain-phone::before,.chain-phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:#a5aab2}
+.chain-phone::before{left:-4.5px;top:120px;height:40px;box-shadow:0 52px 0 #a5aab2}   /* volume keys */
+.chain-phone::after{right:-4.5px;top:150px;height:62px}                                 /* side key */
+.chain-screen{height:594px!important;border-radius:38px!important}
+.chain-status{position:relative;height:42px;padding:0 26px 0 30px!important;align-items:center;box-sizing:border-box}
+.chain-status::before{content:"";position:absolute;left:50%;top:8px;width:86px;height:25px;margin-left:-43px;border-radius:13px;background:#000}
+
+/* Team portraits side by side, no overlap (Nils, 27 Nov: "gerne nebeneinander"). */
+body[data-page="home"] .team .team-names{gap:clamp(10px,1.2vw,16px)!important}
+body[data-page="home"] .team .team-names li,body[data-page="home"] .team .team-names li:first-child{margin-left:0!important}
+body[data-page="home"] .team .team-names .team-face{box-shadow:none!important}
+/* "Conversations stay private" sat off-centre: the line had shrunk to the icon's width and its text spilled to the right. */
+.art-card .lock{flex:0 0 auto!important;width:max-content!important;max-width:100%;align-self:center!important}
+
+/* Our faces in the circle (Nils, 27 Nov): the ring above "Six of us. One dream." is larger, six of its dots open into our
+   portraits one by one. The row of portraits below stays only for screen readers. */
+body[data-page="home"] .team .team-circle{width:clamp(280px,30vw,380px)!important;height:clamp(280px,30vw,380px)!important;margin:0 auto 8px!important}
+body[data-page="home"] .team-card.faces-in-circle .team-names{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;margin:0!important}
+
+/* The facts get their own moment after the phone chain (Nils, 27 Nov: "still a bit lost"): a bridge line, more air before
+   them, larger numbers, the sources set apart. */
+.facts-lead{font-family:var(--display);font-weight:700;font-size:var(--t-title);letter-spacing:-.03em;line-height:1.08;text-align:center;margin:clamp(96px,10vw,152px) auto clamp(48px,5vw,72px)!important;max-width:none}
+.problem-facts strong{font-size:clamp(44px,4.6vw,68px)!important;line-height:1!important;display:block;margin-bottom:14px}
+.problem-facts p{font-size:17px!important;max-width:30ch}
+.problem-sources{margin-top:clamp(40px,4vw,56px)!important;font-size:13px!important;text-align:left!important}
+.facts-lead{font-size:clamp(30px,3.2vw,46px)!important}
+
+/* Demo wishes calmer (Nils, 27 Nov: "zu busy"): no big frosted panel over the Pad, just three small pills low on the left
+   over the vase and sideboard, the question as a small white line above them. */
+@media(min-width:761px){
+ .sc-stage.room .try-wishes{left:2.2%!important;bottom:4%!important;width:auto!important;max-width:34%;padding:0!important;gap:6px!important;align-items:flex-start!important;
+  background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-radius:0!important}
+ .sc-stage.room .try-wishes p{color:#fff!important;font-size:13px!important;font-weight:500;margin:0 0 2px 2px!important;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+ .sc-stage.room .try-wishes button{font-size:13px!important;line-height:1.25!important;padding:7px 13px!important;border-radius:999px!important;width:auto!important;min-height:0!important;
+  background:rgba(255,255,255,.86)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 16px -8px rgba(0,0,0,.35)!important;white-space:nowrap}
+}
+/* The lock icon stretched across the line in the artifact viewer (Nils, 27 Nov): give the line and its icon fixed sizes in CSS
+   instead of relying on the SVG's width/height attributes and max-content. */
+.art-card .lock{display:flex!important;width:auto!important;justify-content:center;align-items:center!important}
+.art-card .lock svg{width:14px!important;height:14px!important;min-width:14px;max-width:14px;flex:0 0 14px!important;display:block}
+/* Supporter card: the name wall's background lighter, closer to the card (Nils, 27 Nov: "too dark"). */
+.reward-media.wall-mini{background:#f0ede8!important}
+/* iOS status icons on Anna's phone (Nils, 27 Nov: "fix the symbols"): signal, Wi-Fi, battery. */
+.chain-icons{display:flex;align-items:center;gap:5px;color:#111}
+.chain-icons svg{display:block;fill:currentColor;flex:0 0 auto}
+.chain-status i{display:none!important}
+/* Cause of the broken line: the generic .lock rule from take 14 draws a padlock with ::before/::after across the whole element.
+   This line has its own SVG padlock, so the drawn one goes. */
+.art-card .lock{height:auto!important}
+.art-card .lock::before,.art-card .lock::after{content:none!important;display:none!important}
+/* Status icons a little smaller and clear of the Dynamic Island. */
+.chain-status{padding:0 20px 0 30px!important}
+.chain-icons{gap:4px}
+.chain-icons svg:nth-child(1){width:15px;height:10px}.chain-icons svg:nth-child(2){width:13px;height:10px}.chain-icons svg:nth-child(3){width:22px;height:11px}
+
+/* Demo full width (Nils, 27 Nov), like the closing photo: edge to edge, no rounded corners. On very wide screens it stops at
+   the window's height (photo and steps fit one screen) and centres; the photo keeps its exact proportions, because the Pad
+   app and the keys are mapped onto points in it. */
+@media(min-width:761px){
+ .sc-stage.room{--rw:min(100vw,calc((100svh - 52px - 96px) * 2.3333));width:var(--rw)!important;max-width:none!important;margin:0 0 0 calc((100% - var(--rw)) / 2)!important}
+ .room .try-stage{border-radius:0!important;box-shadow:none!important}
+ .room-demo .sc-steps{margin-left:auto!important;margin-right:auto!important}
+}
+/* The phone's footnote was cut off at the bottom of its screen in the room; it is not needed there. */
+.room .cx-note{display:none!important}
+
+/* Demo phone: the Connect app was oversized for the phone (Nils, 27 Nov). The phone keeps its size, the app inside is drawn
+   at 78 %, close to real iOS proportions. The wishes on the left grow instead ("the questions are too small"). */
+.room .sc-app,.room .sc-banner{zoom:.78}
+@media(min-width:761px){
+ .sc-stage.room .try-wishes{gap:8px!important}
+ .sc-stage.room .try-wishes p{font-size:16px!important;margin-bottom:4px!important}
+ .sc-stage.room .try-wishes button{font-size:16px!important;padding:10px 18px!important}
+}
+/* Correction: zoom on .sc-app also shrank its top padding, so the app slid under the clock and was too small. Scale only
+   the app's contents, a little less. */
+.room .sc-app,.room .sc-banner{zoom:1!important}
+.room .sc-app>*,.room .sc-banner>*{zoom:.88}
+/* "Try another wish" higher, where the wishes' question stood (Nils, 27 Nov). */
+@media(min-width:761px){.room .try-again{bottom:auto!important;top:62%!important;left:2.2%!important}}
+/* "Try another wish" back down (Nils, 27 Nov): bottom left in the room, where the wishes were. */
+@media(min-width:761px){.room .try-again{top:auto!important;bottom:4%!important;left:2.2%!important;font-size:16px!important;padding:10px 20px!important;min-height:0!important}}
+/* The task sheet on the demo phone was still drawn at full size (Nils, 27 Nov: "too big"); its contents match the app now. */
+.room .sc-sheet>*{zoom:.8}
+.room .sc-sheet{padding-bottom:18px!important}
+
+/* Faces back in a row under the team text, small (Nils, 27 Nov: "faces below again, just not so big"); the circle above is
+   the plain ring again, at its earlier size. */
+body[data-page="home"] .team .team-circle{width:160px!important;height:160px!important}
+body[data-page="home"] .team .team-names .team-face{width:44px!important;height:44px!important}
+body[data-page="home"] .team .team-names{gap:10px!important;margin-top:28px!important}
+
+/* Closing photo P14b, a table in the garden (Nils, 27 Nov: replaces the doorstep P12). */
+.closing::before{background-image:url(assets/v3_p14b-garden-table_gpt_t1.jpg)!important}
+
+/* Opener photo P10c, a mid-century neighbourhood today (Nils, 27 Nov: P10 looked too medieval). */
+.vision-hero{background-image:url(assets/v3_p10c-village-midcentury_gpt_t1.jpg)!important;background-position:center 30%!important}
+/* Opener text exactly in the vertical middle of the photo (Nils, 27 Nov). */
+@media(min-width:761px){.vision-hero{align-items:center!important}.vision-copy{padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important}}
+/* Facts smaller again (Nils, 27 Nov: "too big"): the bridge line and the numbers. */
+.facts-lead{font-size:clamp(24px,2.2vw,32px)!important;margin-bottom:clamp(36px,4vw,56px)!important}
+.problem-facts strong{font-size:clamp(36px,3.4vw,50px)!important;margin-bottom:10px}
+
+/* Closing text bottom left over the shaded grass, aligned with the page's left edge like the opener (Nils, 27 Nov:
+   the position over the bright hedge did not work). Soft gradient from the bottom left. */
+@media(min-width:761px){
+ body[data-page="home"] .closing{align-items:flex-end!important;padding:0 0 clamp(40px,4.5vw,72px)!important}
+ body[data-page="home"] .closing .wrap{padding-left:var(--wrap-pad,clamp(24px,7.2vw,104px))!important;margin:0!important;width:100%!important;max-width:none!important}
+ body[data-page="home"] .closing::after{background:linear-gradient(20deg,rgba(20,18,16,.6) 0%,rgba(20,18,16,.3) 28%,rgba(20,18,16,0) 50%)!important}
+}
+@media(min-width:761px){body[data-page="home"] .closing h2{font-size:clamp(24px,2.1vw,32px)!important}}
+/* Closing text centred on the photo with a light dark fade (Nils, 27 Nov). */
+@media(min-width:761px){
+ body[data-page="home"] .closing{align-items:center!important;justify-content:center!important;padding:0!important}
+ body[data-page="home"] .closing .wrap{padding:0 24px!important;text-align:center!important}
+ body[data-page="home"] .closing h2{max-width:none!important;margin:0 auto!important;font-size:clamp(28px,2.8vw,40px)!important}
+ body[data-page="home"] .closing .closing-actions{justify-content:center!important}
+ body[data-page="home"] .closing::after{background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(20,18,16,.45) 0%,rgba(20,18,16,.28) 45%,rgba(20,18,16,.12) 100%)!important}
+}
+/* Closing text: vertical middle, left-aligned at the page edge as before, light dark fade from the left (Nils, 27 Nov). */
+@media(min-width:761px){
+ body[data-page="home"] .closing{align-items:center!important;justify-content:flex-start!important}
+ body[data-page="home"] .closing .wrap{padding-left:clamp(24px,7.2vw,104px)!important;text-align:left!important}
+ body[data-page="home"] .closing h2{margin:0!important}
+ body[data-page="home"] .closing .closing-actions{justify-content:flex-start!important}
+ body[data-page="home"] .closing::after{background:linear-gradient(90deg,rgba(20,18,16,.5) 0%,rgba(20,18,16,.32) 25%,rgba(20,18,16,.08) 50%,rgba(20,18,16,0) 65%)!important}
+}
+
+/* "Bring someone in" photo R6 in the realistic style (Nils, 27 Nov: replaces P8). */
+.bring::before{background-image:url(assets/v3_r6-hedge-neighbours_gpt_t1.jpg)!important;background-position:50% 40%!important}
+.bring::before{background-position:40% 22%!important}
+
+/* "Bring someone in" as a split card (Nils, 27 Nov: the photo as a background was zoomed in and the buttons sat on her face):
+   text and buttons on a dark panel on the left, the whole photo on the right. */
+@media(min-width:761px){
+ .circle-section .bring{display:grid!important;grid-template-columns:1fr!important;align-content:center;gap:24px!important;min-height:clamp(320px,30vw,420px);
+  padding:clamp(36px,4vw,56px) calc(48% + clamp(32px,4vw,56px)) clamp(36px,4vw,56px) clamp(32px,4vw,56px)!important;background:#1f1d1a!important;overflow:hidden}
+ .circle-section .bring::before{inset:0 0 0 auto!important;width:48%!important;background-size:cover!important;background-position:50% 35%!important}
+ .circle-section .bring::after{inset:0 auto 0 0!important;width:52%!important;background:#1f1d1a!important}
+ .circle-section .bring>div{position:relative;z-index:1}
+ .circle-section .bring .bring-actions{display:flex!important;flex-wrap:wrap;gap:10px!important;justify-content:flex-start}
+}
+
+/* "Bring someone in" in the site's calm style (Nils, 27 Nov: the dark panel did not fit): no box, text in ink on the page
+   ground, the photo on the right with rounded corners, buttons as everywhere else. */
+@media(min-width:761px){
+ .circle-section .bring{background:transparent!important;color:var(--ink)!important;border-radius:0!important;box-shadow:none!important;padding:0 calc(50% + clamp(32px,4vw,64px)) 0 0!important;min-height:clamp(300px,28vw,400px)}
+ .circle-section .bring::before{width:50%!important;border-radius:22px!important}
+ .circle-section .bring::after{display:none!important}
+ .circle-section .bring h3{color:var(--ink)!important}
+ .circle-section .bring p{color:var(--muted)!important}
+ .circle-section .bring .eyebrow{color:var(--muted)!important}
+ .circle-section .bring .button{background:var(--ink)!important;color:#fff!important;border:0!important}
+ .circle-section .bring .button.ghost{background:transparent!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--ink)!important}
+}
+@media(min-width:761px){.circle-section .bring h3{font-size:clamp(28px,2.6vw,38px)!important;line-height:1.1!important}}
+
+/* Community page with more life (Nils, 27 Nov). */
+.community-circle-host{position:relative;display:flex;justify-content:center;margin:0 auto 8px}
+.community-circle{width:clamp(130px,12vw,170px);height:clamp(130px,12vw,170px)}
+.community-circle canvas{width:100%;height:100%;display:block}
+.call-chip{display:flex;align-items:center;gap:16px;margin-top:22px;padding:12px 18px 12px 12px;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(29,28,26,.05),0 10px 24px -14px rgba(29,28,26,.25);width:max-content;max-width:100%}
+.call-chip>span:last-child{font-size:14px;line-height:1.35;color:var(--muted)}
+.call-chip b{color:var(--ink);font-weight:600}
+.call-faces{display:flex}
+.call-faces img{width:34px;height:34px;border-radius:50%;margin-left:-9px;box-shadow:0 0 0 2.5px #fff;background:#fff}
+.call-faces img:first-child{margin-left:0}
+.voices{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
+.voices li{display:flex;align-items:center;gap:14px}
+.voices img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.voices p{margin:0!important;font-size:15px!important;line-height:1.4!important;color:var(--ink)!important}
+.voices small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.voices-note{margin:12px 0 0!important;font-size:12px!important;color:var(--muted)!important}
+.wall-arrive .wall-names li{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.wall-arrive .wall-names li.in{opacity:1;transform:none}
+
+/* Less air between the page head and the first block on Back Liva and Updates (Nils, 27 Nov: "too much white space"):
+   176 px to the goal card became 96 px. */
+main>.page-head+.section{padding-top:24px!important}
+/* (stronger) head → first block 96 px; goal card → tier cards 64 px instead of 28 (Nils: "too little below"). */
+body main>section.page-head+section.section{padding-top:24px!important}
+body main .rewards .campaign-panel{margin-bottom:64px!important}
+/* (matches the specificity of the :not() rule above) */
+main>.page-head+.section:not(.demo-fit):not(.room-demo):not(.team){padding-top:24px!important}
+
+/* Join and info dialogs in the calm Take 15 style (Nils, 27 Nov): narrower, white, smaller headline, a round close button
+   whose focus ring is a soft circle (the browser's square ring showed on opening), rounded fields, air under the button. */
+#join-dialog,#info-dialog{width:min(520px,92vw)!important;max-height:min(90vh,860px)!important;overflow:auto!important;padding:clamp(28px,3.4vw,40px) clamp(24px,3.4vw,40px) clamp(28px,3.4vw,40px)!important;border:0!important;border-radius:28px!important;background:#fff!important;box-shadow:0 40px 80px -30px rgba(29,28,26,.45)!important}
+#join-dialog::backdrop,#info-dialog::backdrop{background:rgba(29,28,26,.35)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#join-dialog .dialog-close,#info-dialog .dialog-close{position:absolute!important;top:18px!important;right:18px!important;width:36px!important;height:36px!important;border-radius:50%!important;border:0!important;background:#f0ede8!important;color:var(--ink)!important;font-size:20px!important;line-height:36px!important;padding:0!important;display:grid;place-items:center;cursor:pointer}
+#join-dialog .dialog-close:focus,#info-dialog .dialog-close:focus{outline:none!important}
+#join-dialog .dialog-close:focus-visible,#info-dialog .dialog-close:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(29,28,26,.55)!important}
+#join-dialog .mini-orb{width:40px!important;height:40px!important;margin-bottom:18px!important}
+#join-dialog .eyebrow,#info-dialog .eyebrow{font-size:14px!important;margin:0 0 8px!important}
+#join-dialog h2,#info-dialog h2{font-size:clamp(28px,2.6vw,36px)!important;line-height:1.08!important;letter-spacing:-.03em!important;margin:0 0 22px!important}
+#join-form{display:grid;gap:8px}
+#join-form #interest-description{font-size:15px!important;margin:0 0 10px!important;color:var(--muted)}
+#join-form label{font-size:15px!important;font-weight:600;margin-top:8px}
+#join-form label span{font-weight:400;color:var(--muted)}
+#join-form select,#join-form textarea{width:100%;font:inherit;font-size:16px!important;padding:12px 14px!important;border-radius:14px!important;border:1px solid #dcd8d1!important;background-color:#faf9f6!important;color:var(--ink)}
+#join-form select{-webkit-appearance:none;appearance:none;padding-right:40px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231d1c1a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 16px center!important}
+#join-form select:focus,#join-form textarea:focus{outline:none;border-color:var(--ink)!important;box-shadow:0 0 0 3px rgba(29,28,26,.08)}
+#join-form .remember-choice{display:flex;align-items:center;gap:10px;font-weight:400!important;font-size:15px!important;margin-top:12px}
+#join-form .remember-choice input{width:18px;height:18px;accent-color:var(--ink)}
+#join-form .fine{font-size:13px!important;line-height:1.45!important;color:var(--muted);margin:6px 0 14px!important}
+#join-form .button{width:100%!important;min-height:52px!important;font-size:17px!important;justify-content:center}
+
+/* Nils, 28 Nov ("bei jedem Tap eine komische Bewegung"): the demo pointer's press used the `scale` property, which acts
+   before its translate and so pulled the whole pointer towards the stage's corner and back. Press by size instead. */
+.try-pointer.tap{animation:try-tap15 .32s ease-out}
+@keyframes try-tap15{50%{width:30px;height:30px;margin:-15px 0 0 -15px}}

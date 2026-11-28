@@ -1,0 +1,33 @@
+/* Take 13 (Claude for Nils, 25 Nov 2026): "Try Liva" fits one screen on laptops and desktops.
+   Three columns (wishes | Liva Home in 3D | helper phone), a compact heading and step row; the device
+   size comes from --demo-h and the phone's --phone-zoom, both set by v3_demo-fit_claude_t13.js from the
+   window height. Below 1000 px wide the stacked layout of take 12 stays (phones scroll anyway). */
+@media (min-width:1000px){
+ .demo-fit#how-it-works{min-height:calc(100svh - 60px);padding-block:18px;display:flex;flex-direction:column;justify-content:center;scroll-margin-top:0}
+ .demo-fit#how-it-works .wrap{width:100%}
+ .demo-fit .section-heading{margin-bottom:14px;text-align:center}
+ .demo-fit .section-heading .eyebrow{margin-bottom:6px}
+ .demo-fit #showcase-heading{font-size:clamp(28px,2.7vw,42px);line-height:1.08}
+ .demo-fit #showcase-heading br{display:none}
+ .demo-fit .section-heading>p{margin:8px auto 0;max-width:640px;font-size:16px;line-height:1.45}
+ .demo-fit .sc-stage{margin-top:0;align-items:flex-start;gap:clamp(20px,3vw,48px)}
+ .demo-fit .sc-home{display:grid;grid-template-columns:230px auto;grid-template-rows:auto auto;column-gap:clamp(16px,2vw,32px);align-items:center}
+ .demo-fit .try-stage{grid-column:2;grid-row:1;width:calc(var(--demo-h,480px) * 1.2);height:var(--demo-h,480px);aspect-ratio:auto}
+ .demo-fit .try-wishes{grid-column:1;grid-row:1;align-items:stretch;margin:0;gap:8px}
+ .demo-fit .try-wishes p{text-align:left}
+ .demo-fit .try-wishes button{font-size:15px;padding:10px 16px;text-align:left}
+ .demo-fit .sc-home .try-again{grid-column:1;grid-row:1;align-self:end;justify-self:start;margin:0}
+ .demo-fit .sc-home figcaption{grid-column:2;grid-row:2}
+ .demo-fit .sc-device figcaption{margin-top:8px;font-size:14px;max-width:none}
+ .demo-fit .sc-device figcaption b{display:inline;font-size:14px;margin-right:6px}
+ .demo-fit .sc-iphone{zoom:var(--phone-zoom,1)}
+ .demo-fit .sc-steps{margin-top:14px;max-width:1040px}
+ .demo-fit .sc-steps button{padding:10px 4px 0;font-size:14px;line-height:1.35}
+ .demo-fit .sc-steps button span{font-size:12px;margin-bottom:2px}
+ .demo-fit .sc-note{display:none}
+}
+
+/* Nils, 25 Nov: the helper phone's text was too small (true iPhone scale, 9-12 px, and the lower half of the
+   screen stayed empty). The app content is shown a size larger, like the iPhone's "larger text" setting. */
+.sc-phone-screen .sc-app,.sc-phone-screen .sc-banner{zoom:1.2}
+.sc-phone-screen .sc-sheet{zoom:1.1}

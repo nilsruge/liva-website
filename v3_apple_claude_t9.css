@@ -1,0 +1,354 @@
+/* Take 9 (Claude for Nils): an Apple-style layer over takes 7 and 8, kept inside the Liva brand book
+   (03-ideation/liva-design/rainbow/ctx_brand-book-rainbow_claude_t11.html). Loaded last, it only overrides.
+   Apple-like: centred headings, generous space, a translucent bar, pill buttons, rounded borderless tiles,
+   the hero as a centred product stage. Brand: neutral surfaces (Paper, Mist, Silver, Ink, Graphite),
+   Liva's five colours only in the orb, the i-dot and the light rings (never text or buttons), white text
+   on Graphite only, red only for SOS, Bricolage ExtraBold for big campaign headlines, the system font for
+   everything else, labels in caps, body text at least 18 px.
+   Exception decided by Nils on 2 November: Liva's colour gradient may highlight words in big
+   headlines, as Apple does; on white in slightly deeper tones so every colour stays readable. */
+:root{--white:#fff;--paper:#f5f5f4;--mist:#e4e6ea;--silver:#a7acb4;--ink:#1f2226;--graphite:#16181f;
+ --muted:#5d6168;--line:#e4e6ea;
+ --display:'Bricolage Grotesque',-apple-system,BlinkMacSystemFont,sans-serif;
+ --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif}
+body{background:var(--white);color:var(--ink);font:18px/1.5 var(--body);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:1.04}
+h2{font-size:clamp(40px,5vw,64px)}
+h3{font-family:var(--body);font-weight:500;font-size:24px;letter-spacing:-.015em;line-height:1.2}
+.fine{color:var(--muted);font-size:18px;line-height:1.45}
+
+/* Labels: system font in caps (brand book), quiet grey. */
+.eyebrow,.tiny-label,.panel-meta,.reward-label,.promise-number{font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+.eyebrow{margin-bottom:14px}
+
+/* Navigation: slim translucent bar, one dark pill for the action. */
+.prototype-bar{background:var(--paper);color:var(--muted);font-size:14px;letter-spacing:0;padding:10px 22px}
+.prototype-bar span{color:var(--muted)}
+.site-header{position:sticky;top:0;z-index:30;height:52px;max-width:none;padding-inline:max(22px,calc((100% - 1024px)/2));background:rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.brand img{width:64px;height:34px}
+.site-header nav{gap:30px;font-size:14px}
+.site-header nav a{color:var(--ink);padding-block:8px}
+.site-header nav a:hover{color:var(--muted)}
+.site-header nav .button.small{min-height:36px;padding:6px 16px;font-size:14px;color:#fff}
+html{scroll-padding-top:60px}
+
+/* Buttons and links: Graphite pills with white text, Ink links with a chevron. */
+.button{background:var(--graphite);color:#fff;border-radius:980px;font-size:18px;font-weight:500;letter-spacing:-.01em;padding:14px 28px;min-height:56px;gap:8px}
+.button:hover{background:var(--ink);transform:none}
+.button span{display:none}
+.button.secondary{background:var(--mist);color:var(--ink)}
+.text-link{color:var(--ink);font-size:18px;font-weight:500;gap:4px;padding:6px 0;text-decoration:underline;text-decoration-color:var(--silver);text-underline-offset:4px}
+.text-link:hover{text-decoration-color:var(--ink)}
+.text-link span{font-size:inherit}
+
+/* Sections: centred headings, white and Paper alternating, one Graphite block. */
+.section{padding-block:120px}
+.section-heading,.promise-heading{display:block;text-align:center;max-width:820px;margin:0 auto 64px}
+.section-heading>p,.promise-heading>p{font-size:21px;line-height:1.4;color:var(--muted);max-width:640px;margin:20px auto 0}
+.belief-strip{border:0;padding-block:72px;text-align:center;gap:24px}
+.belief-strip p{font-size:18px;line-height:1.4;color:var(--muted)}
+.belief-strip p+p{border-left:0;padding-left:0}
+.belief-strip strong{display:block;color:var(--ink);font-weight:500;font-size:24px;letter-spacing:-.015em;margin-top:4px}
+.story{display:block;text-align:center;max-width:820px;margin-inline:auto}
+.story h2{font-size:clamp(48px,6vw,80px)}
+.story-copy{max-width:640px;margin:32px auto 0;font-size:21px;line-height:1.4;color:var(--muted)}
+.story-copy .statement{font-family:var(--body);color:var(--ink);font-size:clamp(28px,3vw,36px);font-weight:500;letter-spacing:-.02em;margin-top:40px}
+.demo-section,.product-section,.community-section,.faq{background:var(--paper)}
+.product-section,.faq{max-width:none;padding-inline:max(22px,calc((100% - 980px)/2))}
+.app-experience,.rewards,.journey{background:var(--white)}
+
+/* Hero story: product scenes with the copy centred on top. */
+.product-experience{background:var(--white)}
+.experience-stage{background:radial-gradient(ellipse at 50% 70%,var(--white) 0%,var(--paper) 70%)}
+.experience-top .tiny-label{display:none}
+.experience-top{justify-content:flex-end}
+/* No pause button (Nils); the system's reduced-motion setting still stops the motion. */
+.motion-toggle{display:none!important}
+.experience-panel h1,.experience-panel h2{font-size:clamp(44px,5.4vw,72px);line-height:1.03;letter-spacing:-.035em}
+/* Rainbow highlight in big headlines (Nils' exception to the brand book). */
+.liva-gradient,.experience-panel h1 span{background:linear-gradient(90deg,#e8559a 0%,#e99a1c 28%,#25a97c 52%,#2f86e6 76%,#8a5ce6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.promise-section .liva-gradient,.closing .liva-gradient{background-image:linear-gradient(90deg,#ff7eb9,#ffc94d 28%,#5fd3a8 52%,#5aa8f5 76%,#a982f0)}
+.experience-panel .intro{font-size:20px;line-height:1.45;color:var(--muted);max-width:620px}
+.product-caption,#product-hint,.story-shortcut,.experience-progress{display:none}
+.chapter-controls{width:auto;flex:0 0 auto;background:var(--mist);border-radius:980px;padding:4px;gap:2px}
+.chapter-controls button{border-radius:980px;padding:10px 18px;font-size:15px;color:var(--ink);gap:0;min-height:44px}
+.chapter-controls button span{display:none}
+.chapter-controls button[aria-pressed=true]{background:var(--white);box-shadow:0 1px 3px rgba(22,24,31,.14);color:var(--ink)}
+@media(min-width:761px) and (min-height:601px){
+ /* Exactly one screen below the 52 px bar, so the chapter bar is always visible. */
+ .experience-stage{top:52px;height:calc(100svh - 52px);min-height:0;max-height:none}
+ .experience-copy{left:50%;top:3.5%;width:min(880px,90%);max-width:none;transform:translateX(-50%);text-align:center}
+ /* Compact copy so the product keeps most of the stage. */
+ .experience-panel .eyebrow{margin-bottom:8px}
+ .experience-panel h1,.experience-panel h2{font-size:clamp(36px,4.3vw,60px)}
+ .experience-panel .intro{margin:12px auto 0;font-size:18px;max-width:560px}
+ .experience-panel .fine{display:none}
+ .experience-panel .hero-actions{justify-content:center;margin:16px 0 0;gap:28px}
+ .experience-panel .hero-actions .button{min-height:48px;padding:10px 24px}
+ .experience-panel>.text-link{margin-top:8px}
+ .product-canvas{left:0;right:0;width:100%;top:37%;height:auto;bottom:88px;transition:top .5s ease}
+ .experience-bottom{justify-content:center;bottom:22px;padding-bottom:0}
+}
+
+/* Tiles: rounded, no borders; Mist on white sections, white on Paper sections. */
+.voice-panel,.helper-panel,.task-card{border-radius:28px;background:var(--white);border:0;box-shadow:none}
+.voice-panel,.helper-panel{padding:36px}
+.task-card{background:var(--paper)}
+.voice-panel blockquote{font-family:var(--body);font-weight:500;letter-spacing:-.02em}
+.scenario-options{justify-content:center}
+.scenario{border-radius:980px;min-height:48px}
+.three-steps{text-align:center}
+.three-steps span{color:var(--muted)}
+.app-guide h3{font-size:32px}
+.app-tabs button{border-radius:980px}
+.app-tabs button.active{background:var(--graphite)}
+.app-toolbar{border:0;justify-content:center;gap:24px}
+.app-display{background:none}
+.product-copy{max-width:820px;margin:0 auto;text-align:center}
+.product-copy>p:not(.eyebrow):not(.fine){font-size:21px;color:var(--muted);max-width:640px;margin:20px auto 0}
+.feature-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left;margin-top:56px;border:0}
+.feature-list li{background:var(--white);border-radius:28px;padding:32px;border:0;flex-direction:column;gap:16px}
+.feature-list li span{font-size:28px}
+.feature-list strong{font-size:21px;font-weight:600;letter-spacing:-.015em}
+.feature-list p{font-size:18px;color:var(--muted)}
+
+/* Promise: the one Graphite block; white text only here and in the closing. */
+.promise-section{background:var(--graphite);color:#fff;padding-block:130px}
+.promise-section .eyebrow,.promise-number{color:var(--silver)}
+.promise-section .promise-heading>p,.promise-section .fine{color:var(--silver)}
+.promise-grid{gap:20px;margin-block:0 32px}
+.promise-grid>div{background:var(--ink);border:0;border-radius:28px;padding:36px}
+.promise-grid h3{font-size:28px;color:#fff;margin:14px 0 12px}
+.promise-grid p{font-size:18px;color:var(--silver)}
+.promise-section .eyebrow{display:table;margin:0 auto 14px}
+.promise-section>.wrap>.fine{text-align:center}
+
+/* Rewards, community, journey, FAQ, closing. */
+.funding-note{border:0;border-radius:28px;background:var(--paper);padding:24px 32px}
+.funding-note p{font-size:18px}
+.reward-grid{gap:20px}
+.reward{background:var(--paper);border:0;border-radius:28px;padding:36px 28px}
+.reward.featured{background:var(--mist);border:0}
+.reward-index{display:none}
+.reward .eyebrow{margin-bottom:8px}
+.reward h3{font-size:30px}
+.reward>p:not(.eyebrow){font-size:18px;line-height:1.45;color:var(--muted)}
+.reward-label{text-transform:none;letter-spacing:0;font-size:15px;font-weight:400}
+.reward-button{border:0;color:var(--ink);font-size:18px;font-weight:500;justify-content:flex-start;padding:0;text-decoration:underline;text-decoration-color:var(--silver);text-underline-offset:4px}
+.reward-button span{display:none}
+.reward-button::after{content:"\00a0›"}
+.community-grid>div>p:not(.eyebrow){font-size:19px;color:var(--muted)}
+.vote-form{background:var(--white);border-radius:28px;padding:36px;border:0}
+.vote-form .button{background:var(--graphite);color:#fff}
+.timeline{border:0}
+.timeline p{font-size:18px}
+.updates-grid article,.stretch{background:var(--paper);border:0;border-radius:28px;padding:36px}
+.faq{display:block}
+.faq>.eyebrow{display:table;margin:0 auto 14px}
+.faq>h2{display:block;text-align:center}
+.faq-list{max-width:820px;margin:48px auto 0}
+.faq-list details{border-color:var(--mist)}
+.faq-list summary{font-size:21px;font-weight:500;letter-spacing:-.015em}
+.faq-list details p{font-size:18px}
+.closing{background:var(--graphite);padding-block:140px}
+.closing h2{font-size:clamp(44px,5.6vw,76px);color:#fff}
+.closing .eyebrow{color:var(--silver)}
+.closing p:last-child{color:var(--silver);font-size:16px}
+.button.light{background:#fff;color:var(--ink)}
+.button.light:hover{background:var(--mist)}
+footer{background:var(--paper);max-width:none;padding-inline:max(22px,calc((100% - 980px)/2));color:var(--muted)}
+footer p,footer button.text-link{font-size:14px}
+dialog h2{font-size:40px}
+
+@media(max-width:1100px){.feature-list{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .section{padding-block:80px}
+ h2{font-size:40px}
+ .section-heading>p,.promise-heading>p,.story-copy{font-size:18px}
+ .site-header{height:48px}
+ .site-header nav{top:48px}
+ .site-header nav a{font-size:18px}
+ .experience-panel h1,.experience-panel h2{font-size:40px}
+ .experience-panel .intro{font-size:18px}
+ .chapter-controls{max-width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .chapter-controls button{flex:0 0 auto;padding:8px 12px;font-size:14px}
+ .belief-strip{padding-block:48px}
+ .reward-grid{grid-template-columns:1fr}
+ .voice-panel,.helper-panel,.promise-grid>div,.reward,.vote-form,.updates-grid article,.stretch,.feature-list li{padding:28px 24px;border-radius:22px}
+}
+@media(prefers-reduced-motion:reduce){.product-canvas{transition:none}}
+
+/* Phone pass: one centred column like the rest of the page, single-row controls that scroll sideways. */
+@media(max-width:760px){
+ .experience-copy,.experience-panel{text-align:center}
+ .experience-panel .intro{margin-inline:auto}
+ .experience-panel .hero-actions{justify-content:center;flex-wrap:wrap}
+ .experience-panel .fine{display:none}
+ .experience-bottom{justify-content:center}
+ .chapter-controls{display:flex;grid-template-columns:none;width:auto;max-width:100%;margin-inline:auto;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch}
+ .chapter-controls::-webkit-scrollbar{display:none}
+ .chapter-controls button{flex:0 0 auto;min-height:40px;padding:8px 14px}
+ .scenario-options{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin-inline:-22px;padding-inline:22px;scrollbar-width:none}
+ .scenario-options::-webkit-scrollbar{display:none}
+ .scenario{flex:0 0 auto}
+ .three-steps{text-align:center}
+ .three-steps>div{flex-direction:column;align-items:center;gap:4px}
+ .three-steps span{width:auto}
+ .three-steps p{font-size:18px;line-height:1.45}
+ .three-steps strong{display:block}
+ .demo-section .fine,.app-display-caption,.rewards>.fine{text-align:center}
+ .app-toolbar{flex-direction:column;gap:12px}
+ .app-tabs{background:var(--mist);border-radius:980px;padding:4px}
+ .app-tabs button{padding:8px 16px}
+ .app-toolbar>.reset{max-width:none;font-size:15px}
+ .app-guide{text-align:center}
+ .app-guide>.button{margin-inline:auto}
+ .app-guide .outline-pill{display:inline-block}
+}
+
+/* Liva's colour dots move like Liva (Nils): the five colour clouds drift and the orb breathes softly.
+   The logo's i-dot stays still, as the brand book asks. */
+.colour-dot,.mini-orb,.large-orb{background-size:170% 170%,170% 170%,170% 170%,170% 170%,170% 170%;filter:saturate(1.1);animation:liva-drift 9s ease-in-out infinite alternate,liva-breathe 5s ease-in-out infinite}
+.large-orb{box-shadow:0 20px 50px rgba(169,130,240,.28)}
+.closing .mini-orb{box-shadow:0 0 40px rgba(169,130,240,.35)}
+@keyframes liva-drift{
+ 0%{background-position:0% 0%,100% 0%,100% 100%,0% 100%,50% 50%}
+ 50%{background-position:60% 30%,40% 70%,20% 40%,80% 30%,30% 60%}
+ 100%{background-position:100% 100%,0% 100%,0% 0%,100% 0%,70% 40%}}
+@keyframes liva-breathe{50%{transform:scale(1.06) rotate(10deg)}}
+@media(prefers-reduced-motion:reduce){.colour-dot,.mini-orb,.large-orb{animation:none}}
+/* The demo orb is drawn by the prototype's orb code on a canvas (v3_orb-demo_claude_t9.js). */
+.large-orb.has-canvas{background:none;animation:none;box-shadow:none;filter:none;width:210px;height:210px;margin:6px auto 0}
+.large-orb.has-canvas canvas{width:100%;height:100%;display:block}
+
+/* App demo devices: an iPhone-like frame with a silver edge, Dynamic Island and status bar; the Pad as a
+   tablet with the same silver edge. Replaces take 7's dark slab with a notch tab. */
+.app-shell{background:var(--graphite);border:0;overflow:hidden}
+.app-shell.phone{width:356px;padding:11px;border-radius:60px;box-shadow:0 0 0 2px #d4d6da,0 0 0 3.5px #a7acb4,0 50px 80px -36px rgba(22,24,31,.5)}
+.app-shell.phone iframe{height:730px;border-radius:49px;background:var(--paper)}
+.app-shell.phone .app-device-edge{top:22px;width:98px;height:29px;border-radius:999px;background:#000;z-index:2}
+.app-shell.phone .app-device-edge i{display:none}
+.app-shell.phone::before{content:"9:41";position:absolute;z-index:2;top:25px;left:44px;font:600 15px/1 var(--body);color:var(--ink);letter-spacing:-.01em;pointer-events:none}
+.app-shell.phone::after{content:"";position:absolute;z-index:2;top:26px;right:40px;width:62px;height:12px;pointer-events:none;background:no-repeat right center/27px 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 12'%3E%3Crect x='.5' y='.5' width='23' height='11' rx='3.5' fill='none' stroke='%231f2226' stroke-opacity='.4'/%3E%3Crect x='2' y='2' width='18' height='8' rx='2' fill='%231f2226'/%3E%3Crect x='24.5' y='4' width='1.6' height='4' rx='.8' fill='%231f2226' fill-opacity='.4'/%3E%3C/svg%3E"),no-repeat left center/17px 11px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 11'%3E%3Cg fill='%231f2226'%3E%3Crect x='0' y='7' width='3' height='4' rx='1'/%3E%3Crect x='4.6' y='5' width='3' height='6' rx='1'/%3E%3Crect x='9.2' y='2.5' width='3' height='8.5' rx='1'/%3E%3Crect x='13.8' y='0' width='3' height='11' rx='1'/%3E%3C/g%3E%3C/svg%3E")}
+.app-shell.tablet{padding:14px;border-radius:34px;box-shadow:0 0 0 2px #d4d6da,0 0 0 3.5px #a7acb4,0 50px 80px -36px rgba(22,24,31,.45)}
+.app-shell.tablet iframe{border-radius:22px}
+@media(max-width:760px){.app-shell.phone{width:min(340px,100%)}.app-shell.phone iframe{height:680px}}
+.app-home-indicator{display:none}
+.app-shell.phone .app-home-indicator{display:block;position:absolute;z-index:2;left:50%;bottom:19px;width:124px;height:5px;margin-left:-62px;border-radius:3px;background:var(--ink);opacity:.85;pointer-events:none}
+
+/* Remote tab: the physical Liva Remote instead of a phone. Matte aluminium stadium body like the Blender
+   model, with a polished chamfer edge and side volume keys; the app inside runs in device mode. */
+.app-shell.remote{width:206px;padding:0;border-radius:103px;overflow:visible;background:linear-gradient(180deg,#d9dce0,#c4c7cc 55%,#b6bac0);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),inset 0 -2px 4px rgba(22,24,31,.12),0 0 0 1px #9ea2a9,0 50px 70px -34px rgba(22,24,31,.5),0 12px 22px -12px rgba(22,24,31,.3)}
+.app-shell.remote iframe{height:560px;border-radius:103px;background:transparent}
+.app-shell.remote .app-device-edge,.app-shell.remote .app-home-indicator{display:none}
+.app-shell.remote::before,.app-shell.remote::after{content:"";position:absolute;right:-4px;width:5px;border-radius:0 3px 3px 0;background:linear-gradient(90deg,#a7acb4,#d4d6da);box-shadow:1px 0 1px rgba(22,24,31,.2)}
+.app-shell.remote::before{top:150px;height:46px}
+.app-shell.remote::after{top:204px;height:46px}
+
+/* Showcase (replaces the interactive demos): Liva Home and Anna's iPhone side by side, one wish travelling
+   between them in four auto-playing steps (v3_showcase_claude_t9.js sets data-step 0-3 on .sc-stage). */
+.showcase{background:var(--paper)}
+.sc-stage{display:flex;justify-content:center;align-items:flex-end;gap:clamp(28px,5vw,72px);margin-top:8px}
+.sc-device{margin:0;display:flex;flex-direction:column;align-items:center}
+.sc-device figcaption{margin-top:26px;text-align:center;font-size:16px;line-height:1.45;color:var(--muted);max-width:300px}
+.sc-device figcaption b{display:block;color:var(--ink);font-size:18px;font-weight:600}
+/* Liva Home: tablet in a silver edge with the remote standing beside it. */
+.sc-home{position:relative;padding-right:58px}
+.sc-tablet{position:relative;width:min(520px,52vw);aspect-ratio:1.42;padding:14px;border-radius:30px;background:var(--graphite);box-shadow:0 0 0 2px #d4d6da,0 0 0 3.5px #a7acb4,0 46px 70px -36px rgba(22,24,31,.45)}
+.sc-camera{position:absolute;top:5px;left:50%;width:46px;height:5px;margin-left:-23px;border-radius:3px;background:#2a2d35}
+.sc-screen{position:relative;height:100%;border-radius:18px;background:#f4f3f1;overflow:hidden;color:var(--ink)}
+.sc-pad-top{position:absolute;left:7%;top:9%;display:flex;flex-direction:column}
+.sc-date{font-size:clamp(10px,1.1vw,14px);color:var(--muted)}
+.sc-clock{font-size:clamp(40px,5.2vw,74px);font-weight:300;letter-spacing:-.03em;line-height:1.05}
+.sc-orb{position:absolute;right:4%;top:6%;width:48%;height:66%}
+.sc-pad-next{position:absolute;left:7%;top:47%;width:40%;background:#fff;border-radius:12px;padding:3% 4%;font-size:clamp(9px,.95vw,13px);line-height:1.35;display:flex;flex-direction:column}
+.sc-pad-next span{font-size:.8em;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.sc-pad-next small{color:var(--muted)}
+.sc-pad-line{position:absolute;left:7%;right:7%;bottom:8%;margin:0;display:flex;flex-direction:column;gap:2px}
+.sc-pad-line span{font-size:clamp(9px,.9vw,12px);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sc-pad-line b{font-size:clamp(15px,1.75vw,24px);font-weight:500;letter-spacing:-.01em;transition:opacity .35s ease}
+.sc-remote{position:absolute;right:0;bottom:56px;width:46px;height:150px;border-radius:23px;background:linear-gradient(180deg,#d9dce0,#c4c7cc 55%,#b6bac0);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 1px #9ea2a9,0 22px 30px -16px rgba(22,24,31,.45);display:flex;flex-direction:column;align-items:center;padding-top:14px;gap:16px}
+.sc-slit{width:12px;height:2px;border-radius:2px;background:#4a4e56}
+.sc-talk{position:relative;width:30px;height:30px;border-radius:50%;background:radial-gradient(120% 120% at 35% 25%,#f1f2f4,#c9ccd1);box-shadow:0 0 0 2.5px rgba(167,172,180,.6),0 3px 6px rgba(22,24,31,.25)}
+.sc-talk::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(#ff7eb9,#ffc94d,#5fd3a8,#5aa8f5,#a982f0,#ff7eb9);-webkit-mask:radial-gradient(circle,transparent 62%,#000 64%);mask:radial-gradient(circle,transparent 62%,#000 64%);opacity:0;transition:opacity .4s ease;animation:sc-spin 3s linear infinite}
+.sc-stage[data-step="0"] .sc-talk::before{opacity:1}
+@keyframes sc-spin{to{transform:rotate(360deg)}}
+.sc-sos{margin-top:auto;font-size:8px;font-weight:700;color:#fff;background:#c42f25;border-radius:999px;padding:3px 7px}
+.sc-mark{font-size:8px;font-weight:700;color:#7b7f87;margin-bottom:12px}
+/* Anna's iPhone with a Connect mock. */
+.sc-iphone{width:270px;aspect-ratio:9/19.3;padding:9px;border-radius:46px;background:var(--graphite);box-shadow:0 0 0 2px #d4d6da,0 0 0 3.5px #a7acb4,0 46px 70px -36px rgba(22,24,31,.5)}
+.sc-phone-screen{position:relative;height:100%;border-radius:38px;overflow:hidden;background:#f2f2f7;color:var(--ink);font-size:13px}
+.sc-island{position:absolute;top:10px;left:50%;width:80px;height:23px;margin-left:-40px;border-radius:999px;background:#000;z-index:4}
+.sc-home-bar{position:absolute;bottom:7px;left:50%;width:98px;height:4px;margin-left:-49px;border-radius:3px;background:var(--ink);z-index:4}
+.sc-status{position:absolute;top:13px;left:26px;right:24px;display:flex;justify-content:space-between;font-weight:600;font-size:12px;z-index:3}
+.sc-status i{width:22px;height:10px;border-radius:3px;border:1px solid rgba(31,34,38,.45);box-shadow:inset 0 0 0 1.5px #f2f2f7,inset 0 0 0 9px var(--ink)}
+.sc-app{position:absolute;inset:44px 14px 0}
+.sc-nav{display:flex;justify-content:space-between;align-items:center}
+.sc-brand{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.03em}
+.sc-brand em{font-style:normal;font-family:var(--body);font-weight:500;font-size:11px;color:var(--muted);letter-spacing:0}
+.sc-avatar{width:26px;height:26px;border-radius:50%;background:#ffd6e8;display:grid;place-items:center;font-weight:700;font-size:11px}
+.sc-hi{margin:14px 0 0;color:var(--muted);font-size:12px}
+.sc-title{margin:0 0 10px;font-size:26px;font-weight:700;letter-spacing:-.02em}
+.sc-group{margin:12px 6px 5px;font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.sc-count{background:var(--graphite);color:#fff;border-radius:999px;padding:0 6px;font-size:9px;opacity:0;transition:opacity .3s}
+.sc-list{background:#fff;border-radius:12px;overflow:hidden}
+.sc-card{display:grid;grid-template-columns:28px 1fr auto;gap:9px;align-items:center;padding:9px 10px}
+.sc-card+.sc-card{border-top:.5px solid rgba(31,34,38,.1)}
+.sc-cat{width:28px;height:28px;border-radius:8px;background:var(--paper);display:grid;place-items:center;font-size:14px}
+.sc-card b{display:block;font-size:12.5px;font-weight:600;line-height:1.25}
+.sc-card small{color:var(--muted);font-size:11px}
+.sc-card i{font-style:normal;color:var(--silver);font-size:16px}
+.sc-empty{padding:12px;text-align:center;color:var(--muted);font-size:12px}
+.sc-wish{display:none}
+.sc-mine-head,.sc-mine{display:none}
+.sc-banner{position:absolute;z-index:5;left:8px;right:8px;top:40px;display:flex;gap:9px;align-items:center;padding:9px 11px;border-radius:16px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 26px rgba(22,24,31,.18);transform:translateY(-130%);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+.sc-banner-orb{width:26px;height:26px;border-radius:7px;flex:none;background:var(--graphite)}
+.sc-banner div{flex:1;min-width:0;font-size:11.5px;line-height:1.3}
+.sc-banner b{display:block}
+.sc-banner small{color:var(--muted);font-size:10px;align-self:flex-start}
+.sc-sheet{position:absolute;z-index:6;left:0;right:0;bottom:0;padding:10px 16px 26px;border-radius:22px 22px 0 0;background:#fff;box-shadow:0 -10px 30px rgba(22,24,31,.18);transform:translateY(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.sc-grab{display:block;width:32px;height:4px;border-radius:2px;background:var(--mist);margin:0 auto 10px}
+.sc-tag{display:inline-block;font-size:10px;font-weight:600;background:var(--paper);border-radius:999px;padding:3px 9px}
+.sc-sheet h4{margin:8px 0 4px;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.sc-sheet p{margin:0 0 8px;font-size:11.5px;color:var(--muted)}
+.sc-chips{display:flex;gap:6px;margin-bottom:12px}
+.sc-chips span{font-size:11px;border:1px solid var(--mist);border-radius:999px;padding:5px 10px}
+.sc-chips .on{background:var(--graphite);border-color:var(--graphite);color:#fff}
+.sc-take{display:block;text-align:center;background:var(--graphite);color:#fff;border-radius:12px;padding:11px;font-weight:600;font-size:13px}
+/* Step states. */
+.sc-stage[data-step="1"] .sc-banner{transform:none;opacity:1}
+.sc-stage[data-step="1"] .sc-wish,.sc-stage[data-step="2"] .sc-wish{display:grid}
+.sc-stage[data-step="1"] .sc-empty,.sc-stage[data-step="2"] .sc-empty{display:none}
+.sc-stage[data-step="1"] .sc-count,.sc-stage[data-step="2"] .sc-count{opacity:1}
+.sc-stage[data-step="2"] .sc-sheet{transform:none}
+.sc-stage[data-step="3"] .sc-mine-head{display:flex}
+.sc-stage[data-step="3"] .sc-mine{display:block}
+/* Steps below the devices. */
+.sc-steps{list-style:none;margin:56px auto 0;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sc-steps button{width:100%;height:100%;text-align:left;border:0;background:transparent;border-top:2px solid var(--mist);padding:16px 4px 0;font-size:16px;line-height:1.4;color:var(--muted);transition:color .3s,border-color .3s}
+.sc-steps button span{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.sc-steps button b{color:var(--ink);font-weight:600}
+.sc-steps button[aria-current="step"]{border-top-color:var(--graphite);color:var(--ink)}
+.sc-note{text-align:center;margin-top:32px}
+@media(max-width:900px){
+ .sc-stage{flex-direction:column;align-items:center;gap:48px}
+ .sc-tablet{width:min(520px,78vw)}
+ .sc-steps{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+ .sc-home{padding-right:34px}
+ .sc-remote{width:32px;height:108px;border-radius:16px;bottom:58px;gap:10px;padding-top:10px}
+ .sc-talk{width:21px;height:21px}
+ .sc-sos{font-size:6px;padding:2px 5px}
+ .sc-mark{font-size:6px;margin-bottom:8px}
+ .sc-steps{grid-template-columns:1fr}
+ .sc-steps button{text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.sc-banner,.sc-sheet,.sc-talk::before{transition:none;animation:none}}
+/* Pad and remote stand on one aluminium dock, as Liva Home does. */
+.sc-home{padding-right:0}
+.sc-unit{position:relative;padding:0 60px 16px 0}
+.sc-remote{bottom:16px}
+.sc-dock{position:absolute;left:-18px;right:-10px;bottom:0;height:20px;border-radius:10px;background:linear-gradient(180deg,#e4e6e9,#c4c7cc 60%,#b3b7bd);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 0 1px #a7acb4,0 24px 30px -18px rgba(22,24,31,.45)}
+@media(max-width:560px){.sc-unit{padding-right:38px}.sc-remote{bottom:16px}}
+@media(max-width:560px){.sc-pad-next{display:none}.sc-orb{width:52%;height:70%}}

@@ -1,0 +1,94 @@
+/* Product presentation refinements, Jan-Luca take 6. */
+.product-experience{height:620svh;min-height:0}
+.experience-stage{height:100svh;min-height:0;max-height:none}
+.product-canvas{width:56%;height:73%;right:1%;top:10%}
+.product-canvas canvas{transition:opacity .35s ease}
+.product-caption{position:absolute;right:4.5%;width:48%;top:82%;text-align:center;display:flex;flex-direction:column;gap:3px;pointer-events:none}
+.product-caption strong{font-family:var(--display);font-size:18px;font-weight:500;letter-spacing:-.02em}
+.product-caption span{font-size:10px;color:var(--muted)}
+.experience-copy{top:46%;width:40%}
+.experience-panel{transition:opacity .3s ease,transform .45s ease,visibility .45s}
+.experience-panel h2{font-size:clamp(42px,4.8vw,72px)}
+.experience-panel .text-link{margin-top:14px}
+.experience-bottom{bottom:23px;gap:16px}
+.chapter-controls{gap:21px}
+.chapter-controls button{min-height:44px;gap:8px;font-size:11px;white-space:nowrap}
+.chapter-controls button span{flex-shrink:0}
+.experience-progress span{width:100%;transform:scaleX(0);transform-origin:left;transition:none;will-change:transform}
+#product-hint{font-size:10px;text-align:right}
+/* The app viewport has a stable height, so switching screens does not move the next section. */
+.app-display{min-height:730px;justify-content:center}
+.app-shell{transition:none}
+.app-shell iframe[hidden]{display:none}
+html{scroll-padding-top:24px}
+@media(min-width:761px) and (max-width:1100px){
+ .product-canvas{width:55%;right:0}
+ .experience-copy{width:42%}
+ .experience-panel h1{font-size:56px}
+ .experience-panel h2{font-size:50px}
+ .chapter-controls{gap:15px}
+ #product-hint{display:none}
+}
+@media(max-width:760px){
+ .product-experience{height:640svh}
+ .experience-stage{height:100svh;min-height:0}
+ .experience-top{top:13px;left:20px;right:20px}
+ .product-canvas{width:100%;height:35%;top:6%;right:0}
+ .product-caption{top:39%;right:20px;left:20px;width:auto;gap:1px}
+ .product-caption strong{font-size:14px}
+ .product-caption span{font-size:9px}
+ .experience-copy{left:22px;right:22px;top:48%;bottom:auto;width:auto;transform:none}
+ .experience-panel h1{font-size:clamp(35px,9.2vw,52px);line-height:.98}
+ .experience-panel h2{font-size:clamp(35px,9vw,46px)}
+ .experience-panel .eyebrow{font-size:8px;margin-bottom:10px}
+ .experience-panel .intro{font-size:12px;line-height:1.6;margin-top:13px}
+ .experience-panel .fine{font-size:9px;line-height:1.55;margin-top:9px}
+ .experience-panel .hero-actions{margin:14px 0 6px;gap:16px}
+ .experience-panel .text-link{margin-top:8px}
+ .experience-panel .hero-actions .text-link{margin-top:0}
+ .experience-panel .button{font-size:10px;min-height:42px;padding:11px 15px}
+ .experience-bottom{bottom:14px;left:20px;right:20px;padding-bottom:9px}
+ .chapter-controls{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:0 9px}
+ .chapter-controls button{font-size:10px;min-height:38px;padding:4px 0;gap:7px}
+ .chapter-controls button span{width:22px;height:22px;font-size:8px}
+ .app-display{min-height:730px}
+ #product-hint{display:none}
+}
+@media(max-width:760px) and (max-height:740px){
+ .product-canvas{height:30%;top:6%}
+ .product-caption{top:34%}
+ .experience-copy{top:43%}
+ .experience-panel h1{font-size:34px}
+ .experience-panel h2{font-size:34px}
+ .experience-panel .intro{font-size:11px;line-height:1.5;margin-top:10px}
+ .experience-panel .eyebrow{margin-bottom:8px}
+ .experience-panel .fine{font-size:8px;margin-top:7px}
+ .experience-panel .hero-actions{margin-top:10px}
+ .experience-panel .button{padding:9px 13px;min-height:38px}
+}
+/* Short landscape windows use the same six accessible views without a clipped sticky stage. */
+@media(max-height:600px){
+ .product-experience{height:auto;min-height:0}
+ .experience-stage{position:relative;height:760px;min-height:0}
+ #product-hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .experience-panel,.product-canvas canvas,.product-fallback{transition:none}
+}
+
+/* A missing GPU/module becomes a normal readable story, without an empty scroll track. */
+.product-experience.is-static{height:auto;min-height:0}
+.is-static .experience-stage{position:relative;height:auto;min-height:0;padding-top:68px}
+.is-static .product-canvas{position:relative;top:auto;right:auto;width:100%;height:360px}
+.is-static .product-caption{position:relative;top:auto;left:auto;right:auto;width:auto;margin:0 22px 40px}
+.is-static .experience-copy{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;width:100%;max-width:900px;padding:0 24px 60px;margin:auto;display:grid;gap:50px}
+.is-static .experience-panel{position:relative;opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.is-static .experience-bottom{display:none}
+
+/* One 01?06 sequence in the chapter heading and product navigation. */
+.chapter-number,.chapter-controls button span{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1;text-align:center}
+.chapter-number{display:inline-block;min-width:2ch}
+.chapter-controls{align-items:center}
+.chapter-controls button{justify-content:flex-start;text-align:left;line-height:1.25}
+.chapter-controls button span{flex:0 0 26px;width:26px;height:26px;line-height:1;letter-spacing:0;padding:0}
+@media(max-width:760px){.chapter-controls button span{flex-basis:22px;width:22px;height:22px}}

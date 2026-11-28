@@ -1,0 +1,30 @@
+/* Take 11 (Claude for Nils): photos with a dark overlay instead of the plain Graphite blocks
+   ("Our promise", "Bring someone in", the closing). For now stills from the video 2 clips
+   (assets/v3_photo-*_seedance_t1.jpg); the GPT images W1–W6 replace them once they exist.
+   White text stays on a dark surface, as the brand book asks. */
+.promise-section,.bring,.closing{position:relative;isolation:isolate;overflow:hidden;background-color:var(--graphite)}
+.promise-section::before,.bring::before,.closing::before{content:"";position:absolute;inset:0;z-index:-2;background-size:cover;background-repeat:no-repeat}
+.promise-section::after,.bring::after,.closing::after{content:"";position:absolute;inset:0;z-index:-1}
+
+/* Our promise: Margaret's own kitchen, her home. */
+.promise-section::before{background-image:url(assets/v3_photo-promise_seedance_t1.jpg);background-position:center 40%}
+.promise-section::after{background:linear-gradient(180deg,rgba(22,24,31,.78) 0%,rgba(22,24,31,.62) 45%,rgba(22,24,31,.86) 100%)}
+.promise-grid>div{background:rgba(22,24,31,.52)!important;-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.promise-section .promise-heading p,.promise-section>.wrap>.fine{color:rgba(255,255,255,.78)}
+.promise-grid p{color:rgba(255,255,255,.72)!important}
+
+/* Bring someone in: Margaret waves to her neighbour, who brings the shopping. */
+.bring::before{background-image:url(assets/v3_photo-bring_seedance_t1.jpg);background-position:70% 45%}
+.bring::after{background:linear-gradient(90deg,rgba(22,24,31,.9) 0%,rgba(22,24,31,.72) 50%,rgba(22,24,31,.38) 100%)}
+.bring p{color:rgba(255,255,255,.78)}
+.bring-actions .button.ghost{background:rgba(22,24,31,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* Closing: being there from far away. */
+.closing::before{background-image:url(assets/v3_photo-closing_seedance_t1.jpg);background-position:center 30%}
+.closing::after{background:radial-gradient(ellipse at 50% 55%,rgba(22,24,31,.62) 0%,rgba(22,24,31,.86) 70%)}
+.closing p:last-child{color:rgba(255,255,255,.75)}
+
+@media(max-width:760px){
+ .bring::after{background:linear-gradient(180deg,rgba(22,24,31,.88) 0%,rgba(22,24,31,.7) 60%,rgba(22,24,31,.55) 100%)}
+ .bring::before{background-position:62% center}
+}

@@ -1,0 +1,124 @@
+/* Take 14 (Claude for Nils, 25 Nov 2026): four pages instead of one. New blocks: page heads, the problem
+   in numbers, "Why we build Liva", "New here?", workbench posts, the update promise; nav shows the page. */
+.site-header nav a[aria-current="page"]:not(.button){color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--ink)}
+.page-head{padding-block:clamp(56px,8vw,104px) clamp(24px,3vw,40px);text-align:center}
+.page-head .eyebrow{display:inline-flex;align-items:center;gap:8px}
+.page-head .eyebrow::before{content:"";width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 22% 22%,#ff7eb9,transparent 57%),radial-gradient(circle at 78% 22%,#ffc94d,transparent 57%),radial-gradient(circle at 80% 76%,#5fd3a8,transparent 57%),radial-gradient(circle at 42% 90%,#5aa8f5,transparent 58%),#f3eefa}
+.page-head h1{font-size:clamp(44px,5.6vw,84px);margin-top:4px}
+.page-head>p:last-child{max-width:640px;margin:18px auto 0;font-size:20px;color:var(--muted)}
+.page-head+.section{padding-top:clamp(24px,3vw,40px)}
+/* problem */
+.problem-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.problem-facts>div{background:var(--paper);border-radius:28px;padding:32px}
+.problem-facts strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(40px,4.4vw,64px);letter-spacing:-.04em;line-height:1}
+.problem-facts p{margin-top:12px;font-size:18px}
+.problem-sources{margin-top:16px;text-align:center}
+/* team */
+.team-card{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center;background:var(--paper);border-radius:32px;padding:clamp(32px,4vw,56px)}
+.team-card h2{margin-bottom:18px}
+.team-card p:not(.eyebrow){font-size:19px;max-width:560px}
+.team-actions{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:26px}
+.team-names{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 12px;text-align:center}
+.team-names li{display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:600;font-size:17px}
+.team-names .wall-dot{width:76px;height:76px;font-size:28px;font-family:var(--display);font-weight:800;color:var(--ink);background:radial-gradient(circle at 30% 28%,#fff 0%,var(--orb) 62%,color-mix(in srgb,var(--orb) 75%,#000 10%) 100%)}
+/* updates */
+.new-here-card{background:var(--ink);color:#fff;border-radius:32px;padding:clamp(28px,4vw,48px)}
+.new-here-card .eyebrow{color:var(--silver)}
+.new-here-card h2{color:#fff;font-size:clamp(30px,3vw,44px)}
+.new-here-card ol{margin:22px 0 18px;padding-left:22px;display:grid;gap:10px}
+.new-here-card li{color:rgba(255,255,255,.85);font-size:18px}
+.new-here-card b{color:#fff}
+.new-here-card .text-link{color:#fff}
+.posts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.posts-grid article{background:var(--paper);border-radius:28px;padding:32px}
+.posts-grid h3{font-size:26px;margin:12px 0 10px}
+.posts-grid p{font-size:17px}
+.honest-card{display:flex;gap:20px;align-items:center;margin-top:20px;border:1.5px solid var(--mist);border-radius:28px;padding:26px 32px}
+.honest-card .mini-orb{width:44px;height:44px}
+.honest-card h3{font-size:22px;margin-bottom:6px}
+.honest-card p{font-size:17px}
+@media(max-width:900px){.problem-facts,.posts-grid{grid-template-columns:1fr}.team-card{grid-template-columns:1fr}.team-names{grid-template-columns:repeat(3,1fr)}}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.roadmap-title{font-size:clamp(28px,2.6vw,40px);text-align:center;margin-bottom:8px}
+/* Nils' images P7–P9 (25 Nov): doorstep closes the home page, the garden fence sits behind "Bring someone in",
+   the volunteer illustrates "Gift a Liva"; every tier shows a picture of what it means. */
+.closing::before{background-image:url(assets/v3_p07-doorstep_gpt_t1.jpg);background-position:center 40%}
+.bring::before{background-image:url(assets/v3_p08-fence_gpt_t1.jpg);background-position:60% 40%}
+.reward{overflow:hidden}
+.reward-media{margin:-36px -28px 22px;aspect-ratio:3/2;overflow:hidden;background:var(--white)}
+.reward-media img{width:100%;height:100%;object-fit:cover}
+.wall-mini{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:8px;padding:20px}
+.wall-mini span{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border-radius:99px;padding:5px 12px 5px 5px;font-size:13px;font-weight:600}
+.wall-mini span::before{content:"";width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff 0%,var(--orb) 62%)}
+.wall-mini .you{background:transparent;box-shadow:inset 0 0 0 1.5px var(--silver);color:var(--muted);padding-left:12px}
+.wall-mini .you::before{display:none}
+@media(max-width:1050px){.reward-media{margin:-26px -26px 20px}}
+@media(max-width:760px){.reward-media{margin:-28px -24px 20px}}
+/* People get solid Liva colours, no gradient (Nils, 25 Nov). */
+.wall-names li .wall-dot,.team-names .wall-dot,.wall-mini span::before{background:var(--orb)!important}
+.wall-names .wall-you .wall-dot{background:var(--paper)!important}
+/* Team portraits: black line drawings on the paper card (Nils, 25 Nov). */
+.team-names .team-face{width:120px;height:120px;object-fit:contain;display:block}
+@media(max-width:600px){.team-names .team-face{width:92px;height:92px}}
+/* Portraits sit in solid Liva-colour circles (Nils, 25 Nov). */
+.team-names .team-face{width:120px;height:120px;border-radius:50%;overflow:hidden;background:var(--orb);display:block;position:relative}
+.team-names .team-face img{position:absolute;left:50%;top:10%;width:104%;height:auto;transform:translateX(-50%);display:block}
+@media(max-width:600px){.team-names .team-face{width:92px;height:92px}}
+/* Portraits are pre-framed (white figure, equal head size), so they fill the circle. */
+.team-names .team-face img{position:static;width:100%;height:100%;transform:none}
+/* Stretch goal 2: each product turns in 3D next to its photo (Nils, 25 Nov). */
+.stretch-products{grid-template-columns:repeat(2,minmax(0,440px))}
+.stretch-products figure.has-3d{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+.stretch-products figure.has-3d .stretch-3d{grid-column:1;grid-row:1;aspect-ratio:4/5;background:linear-gradient(180deg,#fbfbfa,#f0f0ee);position:relative}
+.stretch-products figure.has-3d .stretch-3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.stretch-products figure.has-3d img{grid-column:2;grid-row:1}
+.stretch-products figure.has-3d figcaption{grid-column:1/-1}
+@media(max-width:900px){.stretch-products{grid-template-columns:1fr}}
+/* Joining forms a circle (Nils, 25 Nov): the animation above "You're in the circle." */
+.join-circle{width:100%;height:220px;margin:0 0 6px}
+.join-circle canvas{width:100%;height:100%;display:block}
+
+/* 26 Nov (Nils): on large screens the problem and the team each fill one screen below the header, content centred,
+   so the next section does not peek in while you read one. */
+@media (min-width:1000px){
+ body[data-page="home"] #problem, body[data-page="home"] #team{min-height:calc(100svh - 52px);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+}
+
+/* 26 Nov (Nils): the helper phone in Try Liva had a wide empty band under the status bar; the app now starts right below the island. */
+.sc-phone-screen .sc-app.cx{top:6px;padding-top:26px}
+/* 26 Nov (Nils): the notification shows Liva's orb next to its text, not a dark square. */
+.sc-phone-screen .sc-banner-orb{border-radius:50%;background:radial-gradient(circle at 22% 22%,#ff7eb9,transparent 57%),radial-gradient(circle at 78% 22%,#ffc94d,transparent 57%),radial-gradient(circle at 80% 76%,#5fd3a8,transparent 57%),radial-gradient(circle at 42% 90%,#5aa8f5,transparent 58%),radial-gradient(circle at 14% 60%,#a982f0,transparent 58%),#f3eefa}
+
+/* 26 Nov (Nils): the footer's grey stopped at 1320 px and the page showed white beside it; now it spans the window. */
+footer.wrap{max-width:none;margin-inline:0}
+
+/* 26 Nov (Nils): the circle animation also opens the home page's closing section. */
+.closing-circle{width:min(360px,80vw);height:240px;margin:0 auto 18px}
+.closing-circle canvas{width:100%;height:100%;display:block}
+
+/* 26 Nov (Nils): kicker above "Bring back the village." explains the village. */
+.vision-kicker{color:rgba(255,255,255,.92);font-size:clamp(22px,2.3vw,34px);font-weight:500;line-height:1.2;letter-spacing:-.01em;margin:0 0 10px}
+/* 26 Nov (Nils): the tagline left the hero; it signs off the home page, large, below the actions. */
+.closing .closing-tagline{display:inline-flex;align-items:center;gap:14px;margin:56px auto 10px;padding-top:28px;border-top:1px solid rgba(255,255,255,.22);color:#fff;font-family:var(--display);font-weight:800;font-size:clamp(28px,3vw,44px);letter-spacing:-.03em;line-height:1.1}
+.closing .closing-tagline .colour-dot{width:.55em;height:.55em}
+/* 26 Nov (Nils): the closing was too busy. Calmer: darker photo, smaller circle, tagline without rule or dot. */
+.closing::after{background:rgba(22,24,31,.78)}
+body[data-page="home"] .closing-circle{height:170px;margin-bottom:8px}
+.closing p.closing-tagline:last-child{display:block;margin:44px auto 0;padding-top:0;border-top:0;color:rgba(255,255,255,.82);font-size:clamp(22px,2vw,30px);font-weight:700}
+/* 26 Nov (Nils): too many font sizes in the hero; the kicker now uses the lead's size, so the hero has two: headline and text. */
+.vision-copy .vision-kicker{font-size:clamp(18px,1.6vw,23px);line-height:1.45;font-weight:600;letter-spacing:0;margin:0 0 14px;color:rgba(255,255,255,.9)}
+/* 26 Nov (Nils): the closing headline was too much; smaller, rainbow only on "yours." */
+body[data-page="home"] .closing h2{font-size:clamp(34px,3.8vw,54px)}
+body[data-page="home"] .closing .closing-actions{margin-top:30px}
+/* 26 Nov (Nils): the opener shows the village helping (P10: groceries handed over at the door, a wave from the window)
+   instead of empty rooftops (P6); the quiet wall on the left carries the text. */
+.vision-hero{background-image:url(assets/v3_p10-village-helps_gpt_t1.jpg);background-position:center 8%}
+@media(max-width:760px){.vision-hero{background-position:80% 8%}}
+
+/* 27 Nov (Nils): Liva's colour gradient lives only in the orb: the logo's i-dot, the orb on the Pad and the
+   light ring of the handset's talk key. No gradient in text or strokes, and no grey instead: highlighted
+   headline words are plain Ink (white on photos), the small colour dots before labels are gone, and the
+   Connect avatar ring is neutral. Revokes the 2 November exception (rainbow words in big headlines). */
+.liva-gradient,.experience-panel h1 span{background:none!important;color:inherit!important;-webkit-text-fill-color:currentColor}
+.colour-dot,.page-head .eyebrow::before,.section-heading .eyebrow::before,.at-home>.eyebrow::before,.circle-section .wrap>.eyebrow::before,.promise-section .wrap>.eyebrow::before,.faq>.eyebrow::before,.community-grid>div>.eyebrow::before{display:none!important}
+.cx-avatar::before{background:var(--mist)!important}
