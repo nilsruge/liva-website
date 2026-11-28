@@ -10,7 +10,7 @@
  const colors = ['#FF7EB9', '#FF9E5E', '#FFC94D', '#5FD3A8', '#5AA8F5', '#A982F0'];
  // Nils, 28 Nov: the new logo: twelve equal dots in its colour order (pink at the top, clockwise), orb .62 of the ring radius
  const LOGO = !faces, N = LOGO ? 12 : 30; let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
- const dots = Array.from({length: N}, (_, i) => ({a0: rnd() * Math.PI * 2, r0: 1.6 + rnd() * .9, delay: rnd() * .55, c: colors[i % colors.length],   /* Nils, 28 Nov: same colours always opposite, as in the logo */ s: LOGO ? 1 : .8 + rnd() * .4, skip: false}));
+ const dots = Array.from({length: N}, (_, i) => ({a0: rnd() * Math.PI * 2, r0: 1.6 + rnd() * .9, delay: rnd() * .55, c: colors[i % colors.length],   /* logo colours: each colour twice, exactly opposite */ s: LOGO ? 1 : .8 + rnd() * .4, skip: false}));
  const ringImgs = (opts.ringFaces || []).map(f => { const im = new Image(); im.src = f.src; return im; });
  const ease = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
  const back = t => { t = Math.min(1, Math.max(0, t)); const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };   // a little overshoot
@@ -67,8 +67,10 @@
    x.globalAlpha = Math.min(1, (t - d.delay) * 4) * (edge + (1 - edge) * k); x.fillStyle = d.c;   // the edge fade only while flying in (28 Nov: landed dots looked pale)
    x.beginPath(); x.arc(px, py, size, 0, Math.PI * 2); x.fill();
    // Nils, 28 Nov: in the team ring the first of each colour pair is one of us (Nils at the top, clockwise); the dot opposite keeps the colour
-   if (opts.ringFaces && i < opts.ringFaces.length) {
-    const fr = R * .22, im = ringImgs[i];
+   // team ring (Nils, 28 Nov): of each opposite pair of one colour, one is the person of that colour, the other stays a dot;
+   // faces and dots alternate (Nils at the top), so each of us sits exactly opposite our own colour
+   if (opts.ringFaces && (i < 6) === (i % 2 === 0)) {
+    const fr = R * .22, im = ringImgs[i % 6];
     x.beginPath(); x.arc(px, py, fr, 0, Math.PI * 2); x.fill();
     if (im.complete && im.naturalWidth) { x.save(); x.beginPath(); x.arc(px, py, fr, 0, Math.PI * 2); x.clip(); x.drawImage(im, px - fr, py - fr, 2 * fr, 2 * fr); x.restore(); }
    }
