@@ -754,3 +754,13 @@ main>.page-head+.section:not(.demo-fit):not(.room-demo):not(.team){padding-top:2
  body[data-page="home"] .team .team-names .team-face{width:72px!important;height:72px!important}
 }
 @media(max-width:899px){body[data-page="home"] .team .team-names{gap:8px!important}body[data-page="home"] .team .team-names .team-face{width:min(48px,12vw)!important;height:min(48px,12vw)!important}}
+
+/* Nils, 28 Nov: our faces as an arc under the circle, following its curve, not a straight line. */
+body[data-page="home"] .team .team-names li{transition:none}
+@media(min-width:900px){
+ body[data-page="home"] .team .team-names{margin-top:0!important;gap:10px!important}
+ body[data-page="home"] .team .team-names li:nth-child(1),body[data-page="home"] .team .team-names li:nth-child(6){transform:translateY(-58px)}
+ body[data-page="home"] .team .team-names li:nth-child(2),body[data-page="home"] .team .team-names li:nth-child(5){transform:translateY(-14px)}
+ body[data-page="home"] .team .team-names li:nth-child(3),body[data-page="home"] .team .team-names li:nth-child(4){transform:translateY(6px)}
+}
+
