@@ -840,3 +840,18 @@ body[data-page="home"] .team .team-names .team-face{width:var(--F)!important;hei
 footer .brand img{width:auto!important;height:32px!important;object-fit:contain}
 .cx-brand img{width:auto!important;height:14px!important}
 @media(max-width:760px){.site-header .brand img{height:26px!important}}
+
+/* Nils, 28 Nov (variant A): our faces sit IN the logo ring, in every second place (Nils at the top, clockwise in the
+   colour order); the dots between them take the next face's colour. Ring radius .36 × its size (canvas), faces .23 × size. */
+body[data-page="home"] .team .team-card{--S:clamp(320px,30vw,400px)!important}
+@media(max-width:899px){body[data-page="home"] .team .team-card{--S:min(300px,78vw)!important}}
+body[data-page="home"] .team .team-card{--F:calc(var(--S) * .17)!important;--rf:calc(var(--S) * .36)!important}
+body[data-page="home"] .team .team-circle{margin:0 auto!important}
+body[data-page="home"] .team .team-names{margin:0!important}
+body[data-page="home"] .team .team-names li:nth-child(1){--a:-90deg!important}
+body[data-page="home"] .team .team-names li:nth-child(2){--a:-30deg!important}
+body[data-page="home"] .team .team-names li:nth-child(3){--a:30deg!important}
+body[data-page="home"] .team .team-names li:nth-child(4){--a:90deg!important}
+body[data-page="home"] .team .team-names li:nth-child(5){--a:150deg!important}
+body[data-page="home"] .team .team-names li:nth-child(6){--a:210deg!important}
+@media(max-width:899px){body[data-page="home"] .team .team-names{margin-bottom:28px!important}}
