@@ -186,6 +186,16 @@ try {
  // fabric weave and the Pad screen, which runs the brand book's voice orb animation.
  const {GLTFLoader} = await import('./vendor/GLTFLoader.js');
  const gltf = await (async () => { const b64 = (await import('./assets/v3_liva-family_blender_t4.glb.js')).default; const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0)).buffer; return new GLTFLoader().parseAsync(bin, ''); })();
+ /* Nils, 28 Nov: the new logo has no i-dot: drop the smallest separate piece of each engraved logo (the dot), keep the wordmark */
+ gltf.scene.traverse(o => { if (!o.isMesh || !/logo/i.test(o.name + ' ' + (o.parent ? o.parent.name : '')) || !o.geometry.index) return;
+  const g = o.geometry, p = g.attributes.position, ix = g.index.array, n = p.count, par = new Int32Array(n).map((_, i) => i), first = new Map();
+  const find = i => { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; }, join = (a, b) => { a = find(a); b = find(b); if (a !== b) par[a] = b; };
+  for (let i = 0; i < n; i++) { const k = Math.round(p.getX(i) * 1e4) + ',' + Math.round(p.getY(i) * 1e4) + ',' + Math.round(p.getZ(i) * 1e4); if (first.has(k)) join(i, first.get(k)); else first.set(k, i); }
+  for (let t = 0; t < ix.length; t += 3) { join(ix[t], ix[t + 1]); join(ix[t], ix[t + 2]); }
+  const box = new Map(); for (let i = 0; i < n; i++) { const r = find(i); const b = box.get(r) || [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; const v = [p.getX(i), p.getY(i), p.getZ(i)]; for (let a = 0; a < 3; a++) { b[a] = Math.min(b[a], v[a]); b[a + 3] = Math.max(b[a + 3], v[a]); } box.set(r, b); }
+  if (box.size < 2) return; let dot = null, best = 1e9; for (const [r, b] of box) { const d = Math.hypot(b[3] - b[0], b[4] - b[1], b[5] - b[2]); if (d < best) { best = d; dot = r; } }
+  const keep = []; for (let t = 0; t < ix.length; t += 3) if (find(ix[t]) !== dot) keep.push(ix[t], ix[t + 1], ix[t + 2]);
+  g.setIndex(keep); });
  const lightColors = ['#FF7EB9', '#FFC94D', '#5FD3A8', '#5AA8F5', '#A982F0'].map(c => new THREE.Color(c));
  const ringMat = new THREE.ShaderMaterial({
   uniforms: {uTime: {value: 0}, uColors: {value: lightColors}},
