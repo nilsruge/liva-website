@@ -836,7 +836,7 @@ body[data-page="home"] .team .team-names .team-face{width:var(--F)!important;hei
 }
 
 /* Nils, 28 Nov: the new logo (ring of twelve dots + wordmark), wider than the old one. */
-.site-header .brand img{width:auto!important;height:30px!important;object-fit:contain}
+.site-header .brand img{width:auto!important;height:40px!important;object-fit:contain}
 footer .brand img{width:auto!important;height:32px!important;object-fit:contain}
 .cx-brand img{width:auto!important;height:14px!important}
-@media(max-width:760px){.site-header .brand img{height:26px!important}}
+@media(max-width:760px){.site-header .brand img{height:34px!important}}
