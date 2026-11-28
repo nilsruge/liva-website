@@ -10,7 +10,8 @@
  const colors = ['#FF7EB9', '#FF9E5E', '#FFC94D', '#5FD3A8', '#5AA8F5', '#A982F0'];
  // Nils, 28 Nov: the new logo: twelve equal dots in its colour order (pink at the top, clockwise), orb .62 of the ring radius
  const LOGO = !faces, N = LOGO ? 12 : 30; let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
- const dots = Array.from({length: N}, (_, i) => ({a0: rnd() * Math.PI * 2, r0: 1.6 + rnd() * .9, delay: rnd() * .55, c: opts.faceSlots ? colors[((i + 1) / 2) % colors.length] : colors[i % colors.length], s: LOGO ? 1 : .8 + rnd() * .4, skip: !!opts.faceSlots && i % 2 === 0}));
+ const dots = Array.from({length: N}, (_, i) => ({a0: rnd() * Math.PI * 2, r0: 1.6 + rnd() * .9, delay: rnd() * .55, c: colors[i % colors.length],   /* Nils, 28 Nov: same colours always opposite, as in the logo */ s: LOGO ? 1 : .8 + rnd() * .4, skip: false}));
+ const ringImgs = (opts.ringFaces || []).map(f => { const im = new Image(); im.src = f.src; return im; });
  const ease = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
  const back = t => { t = Math.min(1, Math.max(0, t)); const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };   // a little overshoot
  // Take 15 (Nils, 27 Nov: "the circle turns, and at the top one dot at a time grows into one of us"): every fifth dot is one
@@ -27,7 +28,7 @@
   if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { /* take 15: the height too (it stayed small when only the height changed) */ cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
   const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
   const cx = w / 2, cy = h / 2, R = Math.min(w, h) * (faces ? .34 : .36);
-  let spin = opts.faceSlots ? 0 : t * .25;
+  let spin = opts.ringFaces ? t * .12 : t * .25;   // Nils, 28 Nov: the team ring turns too, slowly
   if (faces) {   // step by step, anticlockwise, so Nils, Don, Cecile … come up in turn
    // Nils, 27 Nov: steadier and smoother: one even turn, easing in once at the start; a face passes the top every 2.8 s.
    const tt = Math.max(0, t - TURN_T0), ramp = 1.2, turns = (tt < ramp ? tt * tt / (2 * ramp) : tt - ramp / 2) / 2.8;
@@ -44,9 +45,8 @@
   x.restore();
   // The circle: every dot flies from outside onto its place on the ring. Then the ring opens a gap at the top
   // and you join it: from then on your dot is one of the circle and turns with it.
-  const open = noYou ? 0 : ease((t - 1.0) / .6), youA = -Math.PI / 2 - (opts.faceSlots ? 0 : LAND * .25);   // face slots: dot 0 exactly at the top
+  const open = noYou ? 0 : ease((t - 1.0) / .6), youA = -Math.PI / 2 - (opts.ringFaces ? 0 : LAND * .25);
   dots.forEach((d, i) => {
-   if (d.skip) return;   // a face sits here
    const k = ease((t - d.delay) / 1.1);
    const b = LOGO ? i : i + .5, a1 = youA + (b / N + ((i + 1) / (N + 1) - b / N) * open) * Math.PI * 2 + spin;
    const a = d.a0 + (a1 - d.a0) * k, r = R * (d.r0 + (1 - d.r0) * k);
@@ -66,6 +66,12 @@
    const px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r, edge = Math.min(1, Math.max(0, (Math.min(px, w - px, py, h - py) - size) / (R * .45)));
    x.globalAlpha = Math.min(1, (t - d.delay) * 4) * (edge + (1 - edge) * k); x.fillStyle = d.c;   // the edge fade only while flying in (28 Nov: landed dots looked pale)
    x.beginPath(); x.arc(px, py, size, 0, Math.PI * 2); x.fill();
+   // Nils, 28 Nov: in the team ring the first of each colour pair is one of us (Nils at the top, clockwise); the dot opposite keeps the colour
+   if (opts.ringFaces && i < opts.ringFaces.length) {
+    const fr = R * .22, im = ringImgs[i];
+    x.beginPath(); x.arc(px, py, fr, 0, Math.PI * 2); x.fill();
+    if (im.complete && im.naturalWidth) { x.save(); x.beginPath(); x.arc(px, py, fr, 0, Math.PI * 2); x.clip(); x.drawImage(im, px - fr, py - fr, 2 * fr, 2 * fr); x.restore(); }
+   }
   });
   // The portrait at the top: it grows out of its dot, upright, with a soft shadow.
   if (faces) faces.forEach((f, j) => {
@@ -109,7 +115,7 @@
   const faces = [...card.querySelectorAll('.team-face')].map(f => ({src: f.querySelector('img').getAttribute('src'), color: f.style.getPropertyValue('--orb').trim()}));
   // Nils, 27 Nov (later): the faces go back into a small row below; the ring is just the circle again. Set USE_FACES to bring them back.
   const USE_FACES = false;
-  const c = mount(card, 'team-circle', true, true, USE_FACES && faces.length ? faces : null, {faceSlots: true});
+  const c = mount(card, 'team-circle', true, true, USE_FACES && faces.length ? faces : null, {ringFaces: faces});
   card.classList.toggle('faces-in-circle', USE_FACES && faces.length > 0);
   new IntersectionObserver(es => { if (es[0].isIntersecting) c.play(); else c.stop(); }, {threshold: .9}).observe(card.querySelector('.team-circle'));
  }

@@ -855,3 +855,8 @@ body[data-page="home"] .team .team-names li:nth-child(4){--a:90deg!important}
 body[data-page="home"] .team .team-names li:nth-child(5){--a:150deg!important}
 body[data-page="home"] .team .team-names li:nth-child(6){--a:210deg!important}
 @media(max-width:899px){body[data-page="home"] .team .team-names{margin-bottom:28px!important}}
+
+/* Nils, 28 Nov: our faces are drawn into the turning ring itself (v3_circle-join_claude_t15.js, ringFaces); the list stays for screen readers. */
+body[data-page="home"] .team .team-names{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;margin:0!important}
+body[data-page="home"] .team .team-card{--S:clamp(340px,32vw,440px)!important}
+@media(max-width:899px){body[data-page="home"] .team .team-card{--S:min(320px,84vw)!important}body[data-page="home"] .team .team-circle{margin-bottom:24px!important}}
