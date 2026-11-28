@@ -45,7 +45,7 @@ main>.section:not(.demo-fit),main>.promise-section{padding-block:clamp(88px,10vw
 body[data-page="home"] .closing{min-height:calc(100svh - 52px);display:flex;align-items:flex-end;padding-bottom:clamp(56px,7vw,96px)!important}
 body[data-page="home"] .closing .wrap{width:100%}
 /* The circle (Nils: missed it) moves from the busy closing photo to the team: "Six of us" forms the ring. */
-body[data-page="home"] .team .team-circle{width:180px;height:180px;margin:0 0 6px -30px}
+body[data-page="about"] .team .team-circle{width:180px;height:180px;margin:0 0 6px -30px}
 .team-circle canvas{width:100%;height:100%;display:block}
 .bring::after{background:linear-gradient(90deg,rgba(20,19,17,.85) 0%,rgba(20,19,17,.6) 45%,rgba(20,19,17,.12) 85%)!important}
 .at-home-grid figure img{border-radius:20px}
@@ -71,22 +71,22 @@ main .promise-section .promise-grid>div{background:none!important;-webkit-backdr
 @media(max-width:760px){.goal-mark:not(.goal){font-size:0!important}}
 /* Later on 27 Nov (Nils: animate the circle again and place it better): the team section is centred around it.
    The circle forms above the heading and keeps turning while visible; the six portraits sit in one row below. */
-body[data-page="home"] .team .team-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
-body[data-page="home"] .team .team-circle{width:220px;height:220px;margin:0 auto 4px}
-body[data-page="home"] .team .team-card>div{display:flex;flex-direction:column;align-items:center}
-body[data-page="home"] .team .team-card p:not(.eyebrow){margin-inline:auto;max-width:620px}
-body[data-page="home"] .team .team-actions{justify-content:center}
-body[data-page="home"] .team .team-names{grid-template-columns:repeat(6,1fr);gap:18px 28px;margin-top:48px}
-body[data-page="home"] .team .team-names .team-face{width:104px;height:104px}
-@media(max-width:900px){body[data-page="home"] .team .team-names{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:600px){body[data-page="home"] .team .team-circle{width:180px;height:180px}body[data-page="home"] .team .team-names .team-face{width:88px;height:88px}}
+body[data-page="about"] .team .team-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+body[data-page="about"] .team .team-circle{width:220px;height:220px;margin:0 auto 4px}
+body[data-page="about"] .team .team-card>div{display:flex;flex-direction:column;align-items:center}
+body[data-page="about"] .team .team-card p:not(.eyebrow){margin-inline:auto;max-width:620px}
+body[data-page="about"] .team .team-actions{justify-content:center}
+body[data-page="about"] .team .team-names{grid-template-columns:repeat(6,1fr);gap:18px 28px;margin-top:48px}
+body[data-page="about"] .team .team-names .team-face{width:104px;height:104px}
+@media(max-width:900px){body[data-page="about"] .team .team-names{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){body[data-page="about"] .team .team-circle{width:180px;height:180px}body[data-page="about"] .team .team-names .team-face{width:88px;height:88px}}
 /* One screen on laptops: heading on one line, smaller circle and portraits, less padding. */
 @media(min-width:901px){
- body[data-page="home"] main>.section.team{padding-block:clamp(40px,5vw,72px)!important}
- body[data-page="home"] .team h2 br{display:none}
- body[data-page="home"] .team .team-circle{width:190px;height:190px}
- body[data-page="home"] .team .team-names{margin-top:36px}
- body[data-page="home"] .team .team-names .team-face{width:96px;height:96px}
+ body[data-page="about"] main>.section.team{padding-block:clamp(40px,5vw,72px)!important}
+ body[data-page="about"] .team :is(h1,h2) br{display:none}
+ body[data-page="about"] .team .team-circle{width:190px;height:190px}
+ body[data-page="about"] .team .team-names{margin-top:36px}
+ body[data-page="about"] .team .team-names .team-face{width:96px;height:96px}
 }
 /* Later on 27 Nov (Nils: "Part of the room. Part of the day." did not work yet): an editorial, staggered layout
    instead of two equal pictures side by side. Heading top left, the father with the Pad large on the left,
@@ -330,11 +330,11 @@ body[data-page="home"] .closing h2{max-width:470px;font-size:clamp(32px,3.2vw,46
 .bring-actions{justify-items:start!important}
 /* Nils, 27 Nov: the team still too much. The portraits become a small overlapping row (names stay in the text above and
    for screen readers), the circle a little smaller. */
-body[data-page="home"] .team .team-names{display:flex!important;justify-content:center;gap:0!important;margin-top:34px!important}
-body[data-page="home"] .team .team-names li{font-size:0!important;gap:0!important;margin-left:-10px}
-body[data-page="home"] .team .team-names li:first-child{margin-left:0}
-body[data-page="home"] .team .team-names .team-face{width:56px!important;height:56px!important;box-shadow:0 0 0 3px #fff}
-body[data-page="home"] .team .team-circle{width:150px!important;height:150px!important}
+body[data-page="about"] .team .team-names{display:flex!important;justify-content:center;gap:0!important;margin-top:34px!important}
+body[data-page="about"] .team .team-names li{font-size:0!important;gap:0!important;margin-left:-10px}
+body[data-page="about"] .team .team-names li:first-child{margin-left:0}
+body[data-page="about"] .team .team-names .team-face{width:56px!important;height:56px!important;box-shadow:0 0 0 3px #fff}
+body[data-page="about"] .team .team-circle{width:150px!important;height:150px!important}
 /* Nils, 27 Nov: everything too close together, the founders' wall not prominent and lame. The wall becomes its own
    moment: centred, a large count, the names as a big typographic wall (team dark, others pale), "+ Your name" as a
    button; generous space before and after. */
@@ -538,16 +538,16 @@ body[data-page="home"] .closing h2{font-size:clamp(28px,2.8vw,40px)!important}
 .chain-status::before{content:"";position:absolute;left:50%;top:8px;width:86px;height:25px;margin-left:-43px;border-radius:13px;background:#000}
 
 /* Team portraits side by side, no overlap (Nils, 27 Nov: "gerne nebeneinander"). */
-body[data-page="home"] .team .team-names{gap:clamp(10px,1.2vw,16px)!important}
-body[data-page="home"] .team .team-names li,body[data-page="home"] .team .team-names li:first-child{margin-left:0!important}
-body[data-page="home"] .team .team-names .team-face{box-shadow:none!important}
+body[data-page="about"] .team .team-names{gap:clamp(10px,1.2vw,16px)!important}
+body[data-page="about"] .team .team-names li,body[data-page="about"] .team .team-names li:first-child{margin-left:0!important}
+body[data-page="about"] .team .team-names .team-face{box-shadow:none!important}
 /* "Conversations stay private" sat off-centre: the line had shrunk to the icon's width and its text spilled to the right. */
 .art-card .lock{flex:0 0 auto!important;width:max-content!important;max-width:100%;align-self:center!important}
 
 /* Our faces in the circle (Nils, 27 Nov): the ring above "Six of us. One dream." is larger, six of its dots open into our
    portraits one by one. The row of portraits below stays only for screen readers. */
-body[data-page="home"] .team .team-circle{width:clamp(280px,30vw,380px)!important;height:clamp(280px,30vw,380px)!important;margin:0 auto 8px!important}
-body[data-page="home"] .team-card.faces-in-circle .team-names{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;margin:0!important}
+body[data-page="about"] .team .team-circle{width:clamp(280px,30vw,380px)!important;height:clamp(280px,30vw,380px)!important;margin:0 auto 8px!important}
+body[data-page="about"] .team-card.faces-in-circle .team-names{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;margin:0!important}
 
 /* The facts get their own moment after the phone chain (Nils, 27 Nov: "still a bit lost"): a bridge line, more air before
    them, larger numbers, the sources set apart. */
@@ -618,9 +618,9 @@ body[data-page="home"] .team-card.faces-in-circle .team-names{position:absolute!
 
 /* Faces back in a row under the team text, small (Nils, 27 Nov: "faces below again, just not so big"); the circle above is
    the plain ring again, at its earlier size. */
-body[data-page="home"] .team .team-circle{width:160px!important;height:160px!important}
-body[data-page="home"] .team .team-names .team-face{width:44px!important;height:44px!important}
-body[data-page="home"] .team .team-names{gap:10px!important;margin-top:28px!important}
+body[data-page="about"] .team .team-circle{width:160px!important;height:160px!important}
+body[data-page="about"] .team .team-names .team-face{width:44px!important;height:44px!important}
+body[data-page="about"] .team .team-names{gap:10px!important;margin-top:28px!important}
 
 /* Closing photo P14b, a table in the garden (Nils, 27 Nov: replaces the doorstep P12). */
 .closing::before{background-image:url(assets/v3_p14b-garden-table_gpt_t1.jpg)!important}
@@ -744,42 +744,42 @@ main>.page-head+.section:not(.demo-fit):not(.room-demo):not(.team){padding-top:2
 
 /* Nils, 28 Nov: the team again in two columns: "Six of us. One dream." left, the circle with our faces (larger) right. */
 @media(min-width:900px){
- body[data-page="home"] .team .team-card{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"text circle" "text faces";
+ body[data-page="about"] .team .team-card{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"text circle" "text faces";
   column-gap:clamp(40px,6vw,96px);row-gap:0;align-items:center;text-align:left!important}
- body[data-page="home"] .team .team-card>div:not(.team-circle){grid-area:text;align-items:flex-start!important;align-self:center}
- body[data-page="home"] .team .team-card p:not(.eyebrow){margin-inline:0!important;max-width:520px}
- body[data-page="home"] .team .team-actions{justify-content:flex-start!important}
- body[data-page="home"] .team .team-circle{grid-area:circle;align-self:end;width:clamp(220px,22vw,300px)!important;height:clamp(220px,22vw,300px)!important;margin:0 auto 6px!important}
- body[data-page="home"] .team .team-names{grid-area:faces;align-self:start;justify-content:center;margin-top:18px!important;gap:12px!important}
- body[data-page="home"] .team .team-names .team-face{width:72px!important;height:72px!important}
+ body[data-page="about"] .team .team-card>div:not(.team-circle){grid-area:text;align-items:flex-start!important;align-self:center}
+ body[data-page="about"] .team .team-card p:not(.eyebrow){margin-inline:0!important;max-width:520px}
+ body[data-page="about"] .team .team-actions{justify-content:flex-start!important}
+ body[data-page="about"] .team .team-circle{grid-area:circle;align-self:end;width:clamp(220px,22vw,300px)!important;height:clamp(220px,22vw,300px)!important;margin:0 auto 6px!important}
+ body[data-page="about"] .team .team-names{grid-area:faces;align-self:start;justify-content:center;margin-top:18px!important;gap:12px!important}
+ body[data-page="about"] .team .team-names .team-face{width:72px!important;height:72px!important}
 }
-@media(max-width:899px){body[data-page="home"] .team .team-names{gap:8px!important}body[data-page="home"] .team .team-names .team-face{width:min(48px,12vw)!important;height:min(48px,12vw)!important}}
+@media(max-width:899px){body[data-page="about"] .team .team-names{gap:8px!important}body[data-page="about"] .team .team-names .team-face{width:min(48px,12vw)!important;height:min(48px,12vw)!important}}
 
 /* Nils, 28 Nov: our six faces evenly around the whole circle (every 60°), on a circle with the ring's centre and well
    clear of its dots (ring radius .36 × its size, as drawn by v3_circle-join_claude_t15.js). Desktop: text left, ring right. */
-body[data-page="home"] .team .team-card{--S:clamp(220px,22vw,280px);--F:68px;--gap:44px}
-@media(max-width:899px){body[data-page="home"] .team .team-card{--S:min(170px,44vw);--F:min(44px,11.5vw);--gap:26px}body[data-page="home"] .team .team-names{margin-bottom:calc(var(--orbit) + 20px)!important}}
-body[data-page="home"] .team .team-card{--rf:calc(var(--S) * .36 + var(--F) / 2 + var(--gap));--orbit:calc(var(--rf) - var(--S) / 2 + var(--F) / 2 + 8px)}
-body[data-page="home"] .team .team-circle{width:var(--S)!important;height:var(--S)!important;margin:var(--orbit) auto 0!important}
-body[data-page="home"] .team .team-names{position:relative;display:block!important;width:100%;height:0;margin:0 0 var(--orbit)!important;padding:0!important}
-body[data-page="home"] .team .team-names li{position:absolute;left:calc(50% + var(--rf) * cos(var(--a)) - var(--F) / 2);top:calc(var(--rf) * sin(var(--a)) - var(--S) / 2 - var(--F) / 2);margin:0!important;transform:none!important}
-body[data-page="home"] .team .team-names li:nth-child(1){--a:-150deg}
-body[data-page="home"] .team .team-names li:nth-child(2){--a:-90deg}
-body[data-page="home"] .team .team-names li:nth-child(3){--a:-30deg}
-body[data-page="home"] .team .team-names li:nth-child(4){--a:30deg}
-body[data-page="home"] .team .team-names li:nth-child(5){--a:90deg}
-body[data-page="home"] .team .team-names li:nth-child(6){--a:150deg}
-body[data-page="home"] .team .team-names .team-face{width:var(--F)!important;height:var(--F)!important}
+body[data-page="about"] .team .team-card{--S:clamp(220px,22vw,280px);--F:68px;--gap:44px}
+@media(max-width:899px){body[data-page="about"] .team .team-card{--S:min(170px,44vw);--F:min(44px,11.5vw);--gap:26px}body[data-page="about"] .team .team-names{margin-bottom:calc(var(--orbit) + 20px)!important}}
+body[data-page="about"] .team .team-card{--rf:calc(var(--S) * .36 + var(--F) / 2 + var(--gap));--orbit:calc(var(--rf) - var(--S) / 2 + var(--F) / 2 + 8px)}
+body[data-page="about"] .team .team-circle{width:var(--S)!important;height:var(--S)!important;margin:var(--orbit) auto 0!important}
+body[data-page="about"] .team .team-names{position:relative;display:block!important;width:100%;height:0;margin:0 0 var(--orbit)!important;padding:0!important}
+body[data-page="about"] .team .team-names li{position:absolute;left:calc(50% + var(--rf) * cos(var(--a)) - var(--F) / 2);top:calc(var(--rf) * sin(var(--a)) - var(--S) / 2 - var(--F) / 2);margin:0!important;transform:none!important}
+body[data-page="about"] .team .team-names li:nth-child(1){--a:-150deg}
+body[data-page="about"] .team .team-names li:nth-child(2){--a:-90deg}
+body[data-page="about"] .team .team-names li:nth-child(3){--a:-30deg}
+body[data-page="about"] .team .team-names li:nth-child(4){--a:30deg}
+body[data-page="about"] .team .team-names li:nth-child(5){--a:90deg}
+body[data-page="about"] .team .team-names li:nth-child(6){--a:150deg}
+body[data-page="about"] .team .team-names .team-face{width:var(--F)!important;height:var(--F)!important}
 @media(min-width:900px){
- body[data-page="home"] .team .team-card{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"text circle" "text faces";column-gap:clamp(40px,6vw,96px);row-gap:0;align-items:center;text-align:left!important}
- body[data-page="home"] .team .team-circle{grid-area:circle;align-self:end}
- body[data-page="home"] .team .team-names{grid-area:faces;align-self:start}
+ body[data-page="about"] .team .team-card{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"text circle" "text faces";column-gap:clamp(40px,6vw,96px);row-gap:0;align-items:center;text-align:left!important}
+ body[data-page="about"] .team .team-circle{grid-area:circle;align-self:end}
+ body[data-page="about"] .team .team-names{grid-area:faces;align-self:start}
 }
 @media(max-width:899px){
- body[data-page="home"] .team .team-card{display:flex!important;flex-direction:column;align-items:center}
- body[data-page="home"] .team .team-circle{order:0}
- body[data-page="home"] .team .team-names{order:1}
- body[data-page="home"] .team .team-card>div:not(.team-circle){order:2}
+ body[data-page="about"] .team .team-card{display:flex!important;flex-direction:column;align-items:center}
+ body[data-page="about"] .team .team-circle{order:0}
+ body[data-page="about"] .team .team-names{order:1}
+ body[data-page="about"] .team .team-card>div:not(.team-circle){order:2}
 }
 
 /* Nils, 28 Nov ("the mobile version is not good yet"): phones. Community: one column (it was 623 px wide). */
@@ -843,20 +843,36 @@ footer .brand img{width:auto!important;height:32px!important;object-fit:contain}
 
 /* Nils, 28 Nov (variant A): our faces sit IN the logo ring, in every second place (Nils at the top, clockwise in the
    colour order); the dots between them take the next face's colour. Ring radius .36 × its size (canvas), faces .23 × size. */
-body[data-page="home"] .team .team-card{--S:clamp(320px,30vw,400px)!important}
-@media(max-width:899px){body[data-page="home"] .team .team-card{--S:min(300px,78vw)!important}}
-body[data-page="home"] .team .team-card{--F:calc(var(--S) * .17)!important;--rf:calc(var(--S) * .36)!important}
-body[data-page="home"] .team .team-circle{margin:0 auto!important}
-body[data-page="home"] .team .team-names{margin:0!important}
-body[data-page="home"] .team .team-names li:nth-child(1){--a:-90deg!important}
-body[data-page="home"] .team .team-names li:nth-child(2){--a:-30deg!important}
-body[data-page="home"] .team .team-names li:nth-child(3){--a:30deg!important}
-body[data-page="home"] .team .team-names li:nth-child(4){--a:90deg!important}
-body[data-page="home"] .team .team-names li:nth-child(5){--a:150deg!important}
-body[data-page="home"] .team .team-names li:nth-child(6){--a:210deg!important}
-@media(max-width:899px){body[data-page="home"] .team .team-names{margin-bottom:28px!important}}
+body[data-page="about"] .team .team-card{--S:clamp(320px,30vw,400px)!important}
+@media(max-width:899px){body[data-page="about"] .team .team-card{--S:min(300px,78vw)!important}}
+body[data-page="about"] .team .team-card{--F:calc(var(--S) * .17)!important;--rf:calc(var(--S) * .36)!important}
+body[data-page="about"] .team .team-circle{margin:0 auto!important}
+body[data-page="about"] .team .team-names{margin:0!important}
+body[data-page="about"] .team .team-names li:nth-child(1){--a:-90deg!important}
+body[data-page="about"] .team .team-names li:nth-child(2){--a:-30deg!important}
+body[data-page="about"] .team .team-names li:nth-child(3){--a:30deg!important}
+body[data-page="about"] .team .team-names li:nth-child(4){--a:90deg!important}
+body[data-page="about"] .team .team-names li:nth-child(5){--a:150deg!important}
+body[data-page="about"] .team .team-names li:nth-child(6){--a:210deg!important}
+@media(max-width:899px){body[data-page="about"] .team .team-names{margin-bottom:28px!important}}
 
 /* Nils, 28 Nov: our faces are drawn into the turning ring itself (v3_circle-join_claude_t15.js, ringFaces); the list stays for screen readers. */
-body[data-page="home"] .team .team-names{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;margin:0!important}
-body[data-page="home"] .team .team-card{--S:clamp(340px,32vw,440px)!important}
-@media(max-width:899px){body[data-page="home"] .team .team-card{--S:min(320px,84vw)!important}body[data-page="home"] .team .team-circle{margin-bottom:24px!important}}
+body[data-page="about"] .team .team-names{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;margin:0!important}
+body[data-page="about"] .team .team-card{--S:clamp(340px,32vw,440px)!important}
+@media(max-width:899px){body[data-page="about"] .team .team-card{--S:min(320px,84vw)!important}body[data-page="about"] .team .team-circle{margin-bottom:24px!important}}
+
+/* Nils, 28 Nov: About us, a page of its own. The team part opens it (heading as the page title), then who does what. */
+body[data-page="about"] main>.section.team{padding-block:clamp(64px,6.5vw,96px) clamp(48px,5vw,72px)!important}
+body[data-page="about"] .team h1{font-size:var(--t-display)!important;line-height:1.02;margin-bottom:18px}
+.people{padding-block:clamp(48px,5vw,72px) clamp(72px,8vw,120px)!important}
+.people-title{margin:0 0 clamp(32px,4vw,48px)}
+.people-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,4.5vw,64px) clamp(28px,3.5vw,48px)}
+.people-grid li{border-top:1px solid var(--line,rgba(0,0,0,.12));padding-top:28px}
+.person-face{display:block;width:112px;height:112px;border-radius:50%;background:var(--orb);overflow:hidden;margin-bottom:20px}
+.person-face img{width:100%;height:100%;display:block;object-fit:cover}
+.people-grid h3{margin:0 0 4px}
+.people-grid .person-role{color:var(--muted);font-size:15px!important;font-weight:500;margin:0 0 12px}
+.people-grid p:not(.person-role){margin:0;max-width:340px}
+@media(max-width:900px){.people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.people-grid{grid-template-columns:1fr;gap:36px}.people-grid li{display:grid;grid-template-columns:84px 1fr;column-gap:18px;align-items:start}
+ .person-face{width:84px;height:84px;margin:0;grid-row:span 3}}

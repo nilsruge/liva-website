@@ -110,7 +110,7 @@
  }
  // Take 15 (Nils, 27 Nov): the circle left the busy closing photo; it forms above "Six of us. One dream." once the team comes into view.
  document.querySelector('body[data-page="home"] .closing .mini-orb')?.remove();
- const team = document.querySelector('body[data-page="home"] #team-heading');
+ const team = document.querySelector('#team-heading');
  if (team) {
   // Centred above the heading; the ring forms each time the team comes into view and keeps turning while it is visible.
   const card = team.closest('.team-card');
