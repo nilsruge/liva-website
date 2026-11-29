@@ -1,0 +1,5 @@
+/* Take 17 (29 Nov 2026): one campaign. The bar's darker part ends at the goal (€690,000 of €1.7m); both facts start on one line. */
+.goal-bar{background:linear-gradient(90deg,#d9dbe0 0 40.6%,#eceef1 40.6%)!important}
+.campaign-steps{align-items:start!important}
+.campaign-step strong,.campaign-step.main strong{font-size:clamp(30px,2.8vw,42px)!important}
+@media(max-width:760px){.timeline.timeline-months::after{display:none}}
